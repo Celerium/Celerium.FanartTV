@@ -1,31 +1,43 @@
 ---
-external help file: Celerium.FanartTV-help.xml
+document type: cmdlet
+external help file: Celerium.FanartTV-Help.xml
 grand_parent: Movies
+HelpUri: https://celerium.github.io/Celerium.FanartTV/site/Movies/Get-FanartTVMovie.html
+Locale: en-US
 Module Name: Celerium.FanartTV
-online version: https://celerium.github.io/Celerium.FanartTV/site/Movies/Get-FanartTVMovie.html
 parent: GET
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Get-FanartTVMovie
 ---
 
 # Get-FanartTVMovie
 
 ## SYNOPSIS
+
 Retrieve all available fanart images for a specific movie
 
 ## SYNTAX
 
-```powershell
-Get-FanartTVMovie [-ID] <String> [<CommonParameters>]
+### Index (Default)
+
+```
+Get-FanartTVMovie [-ID] <string>
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - None
+
 ## DESCRIPTION
-The Get-FanartTVMovie cmdlet retrieve all available
+
+The Get-FanartTVMovie cmdlet retrieves all available
 fanart images for a specific movie
 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
 Get-FanartTVMovie -ID 550
 ```
@@ -35,6 +47,7 @@ Retrieve all available fanart images for a specific movie
 ## PARAMETERS
 
 ### -ID
+
 Movie identifier (TMDB ID or IMDB ID with 'tt' prefix)
 
 Examples:
@@ -42,28 +55,42 @@ Examples:
     tt0137523 - IMDB ID (Fight Club)
 
 ```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: True
-Position: 1
-Default value: None
-Accept pipeline input: True (ByValue)
-Accept wildcard characters: False
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: true
+  ValueFromPipeline: true
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
+
+### System.String
+
+{{ Fill in the Description }}
 
 ## OUTPUTS
 
 ## NOTES
+
 N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.FanartTV/site/Movies/Get-FanartTVMovie.html](https://celerium.github.io/Celerium.FanartTV/site/Movies/Get-FanartTVMovie.html)
-
+- [](https://celerium.github.io/Celerium.FanartTV/site/Movies/Get-FanartTVMovie.html)

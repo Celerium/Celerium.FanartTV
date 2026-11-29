@@ -1,26 +1,36 @@
 ---
-external help file: Celerium.FanartTV-help.xml
+document type: cmdlet
+external help file: Celerium.FanartTV-Help.xml
 grand_parent: Internal
+HelpUri: https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVModuleSettings.html
+Locale: en-US
 Module Name: Celerium.FanartTV
-online version: https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVModuleSettings.html
 parent: DELETE
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Remove-FanartTVModuleSettings
 ---
 
 # Remove-FanartTVModuleSettings
 
 ## SYNOPSIS
+
 Removes the stored FanartTV configuration folder
 
 ## SYNTAX
 
-```powershell
-Remove-FanartTVModuleSettings [[-FanartTVConfigPath] <String>] [-AndVariables] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+### Destroy (Default)
+
+```
+Remove-FanartTVModuleSettings [[-FanartTVConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - None
+
 ## DESCRIPTION
+
 The Remove-FanartTVModuleSettings cmdlet removes the FanartTV folder and its files
 This cmdlet also has the option to remove sensitive FanartTV variables as well
 
@@ -30,6 +40,7 @@ By default configuration files are stored in the following location and will be 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
 Remove-FanartTVModuleSettings
 ```
@@ -40,6 +51,7 @@ The default location of the FanartTV configuration folder is:
     $env:USERPROFILE\Celerium.FanartTV
 
 ### EXAMPLE 2
+
 ```powershell
 Remove-FanartTVModuleSettings -FanartTVConfigPath C:\Celerium.FanartTV -AndVariables
 ```
@@ -52,83 +64,114 @@ The location of the FanartTV configuration folder in this example is:
 
 ## PARAMETERS
 
+### -AndVariables
+
+Define if sensitive FanartTV variables should be removed as well
+
+By default the variables are not removed
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: False
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -Confirm
+
+Prompts you for confirmation before running the cmdlet.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases:
+- cf
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -FanartTVConfigPath
+
 Define the location of the FanartTV configuration folder
 
 By default the configuration folder is located at:
     $env:USERPROFILE\Celerium.FanartTV
 
 ```yaml
-Type: String
-Parameter Sets: (All)
+Type: System.String
+DefaultValue: $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.FanartTV"}else{".Celerium.FanartTV"}) )
+SupportsWildcards: false
 Aliases:
-
-Required: False
-Position: 1
-Default value: $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.FanartTV"}else{".Celerium.FanartTV"}) )
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -AndVariables
-Define if sensitive FanartTV variables should be removed as well
-
-By default the variables are not removed
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
+- FanartTVConfPath
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### -WhatIf
-Shows what would happen if the cmdlet runs.
-The cmdlet is not run.
+
+Runs the command in a mode that only reports what would happen without performing the actions.
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: wi
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Confirm
-Prompts you for confirmation before running the cmdlet.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: cf
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases:
+- wi
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ## OUTPUTS
 
 ## NOTES
+
 N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVModuleSettings.html](https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVModuleSettings.html)
-
+- [](https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVModuleSettings.html)

@@ -1,23 +1,28 @@
 function Import-FanartTVModuleSettings {
 <#
     .SYNOPSIS
-        Imports the FanartTV BaseURI, API, & JSON configuration information to the current session
+        Imports the Fanart.tv BaseURI, API, & JSON configuration information to the current session
 
     .DESCRIPTION
-        The Import-FanartTVModuleSettings cmdlet imports the FanartTV BaseURI, API, & JSON configuration
-        information stored in the FanartTV configuration file to the users current session
+        The Import-FanartTVModuleSettings cmdlet imports the Fanart.tv BaseURI, API, & JSON configuration
+        information stored in the Fanart.tv configuration file to the users current session
 
         By default the configuration file is stored in the following location:
             $env:USERPROFILE\Celerium.FanartTV
 
+        When no configuration file exists the default base URI (https://webservice.fanart.tv/v3.2) is used
+
+        The FANARTTV_BASE_URI, FANARTTV_PROJECT_KEY, & FANARTTV_PERSONAL_KEY environment variables
+        are also supported and take precedence over the values stored in the configuration file
+
     .PARAMETER FanartTVConfigPath
-        Define the location to store the FanartTV configuration file
+        Define the location to store the Fanart.tv configuration file
 
         By default the configuration file is stored in the following location:
             $env:USERPROFILE\Celerium.FanartTV
 
     .PARAMETER FanartTVConfigFile
-        Define the name of the FanartTV configuration file
+        Define the name of the Fanart.tv configuration file
 
         By default the configuration file is named:
             config.psd1
@@ -28,7 +33,7 @@ function Import-FanartTVModuleSettings {
         Validates that the configuration file created with the Export-FanartTVModuleSettings cmdlet exists
         then imports the stored data into the current users session
 
-        The default location of the FanartTV configuration file is:
+        The default location of the Fanart.tv configuration file is:
             $env:USERPROFILE\Celerium.FanartTV\config.psd1
 
     .EXAMPLE
@@ -37,7 +42,7 @@ function Import-FanartTVModuleSettings {
         Validates that the configuration file created with the Export-FanartTVModuleSettings cmdlet exists
         then imports the stored data into the current users session
 
-        The location of the FanartTV configuration file in this example is:
+        The location of the Fanart.tv configuration file in this example is:
             C:\Celerium.FanartTV\MyConfig.psd1
 
     .NOTES
@@ -50,56 +55,83 @@ function Import-FanartTVModuleSettings {
     [CmdletBinding(DefaultParameterSetName = 'Set')]
     Param (
         [Parameter()]
+        [Alias('FanartTVConfPath')]
         [string]$FanartTVConfigPath = $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.FanartTV"}else{".Celerium.FanartTV"}) ),
 
         [Parameter()]
+        [Alias('FanartTVConfFile')]
         [string]$FanartTVConfigFile = 'config.psd1'
     )
 
     begin {
+
         $FanartTVConfig = Join-Path -Path $FanartTVConfigPath -ChildPath $FanartTVConfigFile
 
-        $ModuleVersion = $MyInvocation.MyCommand.Version.ToString()
+        $ModuleVersion = if ($MyInvocation.MyCommand.Version) { $MyInvocation.MyCommand.Version.ToString() } else { '2.0.0' }
 
         switch ($PSVersionTable.PSEdition){
             'Core'      { $UserAgent = "Celerium.FanartTV/$ModuleVersion - PowerShell/$($PSVersionTable.PSVersion) ($($PSVersionTable.Platform) $($PSVersionTable.OS))" }
             'Desktop'   { $UserAgent = "Celerium.FanartTV/$ModuleVersion - WindowsPowerShell/$($PSVersionTable.PSVersion) ($($PSVersionTable.BuildVersion))" }
-            default     { $UserAgent = "Celerium.FanartTV/$ModuleVersion - $([Microsoft.PowerShell.Commands.PSUserAgent].GetMembers('Static, NonPublic').Where{$_.Name -eq 'UserAgent'}.GetValue($null,$null))" }
+            default     { $UserAgent = "Celerium.FanartTV/$ModuleVersion - PowerShell/$($PSVersionTable.PSVersion)" }
         }
 
     }
 
     process {
 
-        if (Test-Path $FanartTVConfig) {
-            $TempConfig = Import-LocalizedData -BaseDirectory $FanartTVConfigPath -FileName $FanartTVConfigFile
+        Set-Variable -Name "FanartTVModuleUserAgent"            -Value $UserAgent -Scope Global -Force
+        Set-Variable -Name "FanartTVModuleJSONConversionDepth"  -Value 100 -Scope Global -Force
 
-            # Send to function to strip potentially superfluous slash (/)
-            Add-FanartTVBaseURI $TempConfig.FanartTVModuleBaseURI
+        if (Test-Path -Path $FanartTVConfig) {
 
-            if ($TempConfig.FanartTVModulePersonalApiKey -or $TempConfig.FanartTVModulePersonalApiKey){
-                if ($TempConfig.FanartTVModulePersonalApiKey)   { $TempConfig.FanartTVModulePersonalApiKey  = ConvertTo-SecureString $TempConfig.FanartTVModulePersonalApiKey}
-                if ($TempConfig.FanartTVModuleProjectApiKey)    { $TempConfig.FanartTVModuleProjectApiKey   = ConvertTo-SecureString $TempConfig.FanartTVModuleProjectApiKey}
+            try {
+                $TempConfig = Import-PowerShellDataFile -Path $FanartTVConfig -ErrorAction Stop
+
+                # The base URI is sent to the function to validate it & to strip a superfluous slash (/)
+                try {
+                    if ($TempConfig.FanartTVModuleBaseURI) { Add-FanartTVBaseURI -BaseURI $TempConfig.FanartTVModuleBaseURI }
+                    else { Add-FanartTVBaseURI }
+                }
+                catch {
+                    Write-Warning "The stored base URI is not valid, the default base URI is used - $($_.Exception.Message)"
+                    Add-FanartTVBaseURI
+                }
+
+                if ($TempConfig.FanartTVModuleJSONConversionDepth) {
+                    Set-Variable -Name "FanartTVModuleJSONConversionDepth" -Value ([int]$TempConfig.FanartTVModuleJSONConversionDepth) -Scope Global -Force
+                }
+
+                foreach ($Name in 'FanartTVModulePersonalApiKey', 'FanartTVModuleProjectApiKey') {
+                    Remove-Variable -Name $Name -Scope Global -Force -ErrorAction SilentlyContinue
+                    if ($TempConfig.$Name) {
+                        $SecureKey = ConvertTo-SecureString $TempConfig.$Name
+                        Set-Variable -Name $Name -Value $SecureKey -Option ReadOnly -Scope Global -Force
+                    }
+                }
+
+                Write-Verbose "Celerium.FanartTV Module configuration loaded successfully from [ $FanartTVConfig ]"
+            }
+            catch {
+                Write-Warning "The Celerium.FanartTV Module configuration at [ $FanartTVConfig ] could not be loaded - $($_.Exception.Message)"
+            }
+            finally {
+                Remove-Variable -Name "TempConfig" -ErrorAction SilentlyContinue
             }
 
-            Set-Variable -Name "FanartTVModulePersonalApiKey" -Value $TempConfig.FanartTVModulePersonalApiKey -Option ReadOnly -Scope Global -Force
-            Set-Variable -Name "FanartTVModuleProjectApiKey" -Value $TempConfig.FanartTVModuleProjectApiKey -Option ReadOnly -Scope Global -Force
-            Set-Variable -Name "FanartTVModuleUserAgent" -Value $TempConfig.FanartTVModuleUserAgent -Option ReadOnly -Scope Global -Force
-            Set-Variable -Name "FanartTVModuleJSONConversionDepth" -Value $TempConfig.FanartTVModuleJSONConversionDepth  -Option ReadOnly -Scope Global -Force
-
-            Write-Verbose "Celerium.FanartTV Module configuration loaded successfully from [ $FanartTVConfig ]"
-
-            # Clean things up
-            Remove-Variable "TempConfig"
         }
         else {
-            Write-Verbose "No configuration file found at [ $FanartTVConfig ] run Add-FanartTVAPIKey to get started."
-
+            Write-Verbose "No configuration file found at [ $FanartTVConfig ] run Add-FanartTVAPIKey to get started"
             Add-FanartTVBaseURI
+        }
 
-            Set-Variable -Name "FanartTVModuleBaseURI" -Value $(Get-FanartTVBaseURI) -Option ReadOnly -Scope Global -Force
-            Set-Variable -Name "FanartTVModuleUserAgent" -Value $UserAgent -Option ReadOnly -Scope Global -Force
-            Set-Variable -Name "FanartTVModuleJSONConversionDepth" -Value 100 -Option ReadOnly -Scope Global -Force
+        # Environment variables take precedence & are the recommended method for CI\CD, Linux, & macOS
+        if ($env:FANARTTV_BASE_URI) {
+            try { Add-FanartTVBaseURI -BaseURI $env:FANARTTV_BASE_URI }
+            catch { Write-Warning "The FANARTTV_BASE_URI environment variable is not valid - $($_.Exception.Message)" }
+        }
+
+        if ($env:FANARTTV_PROJECT_KEY -or $env:FANARTTV_PERSONAL_KEY) {
+            Add-FanartTVAPIKey -PersonalKey $env:FANARTTV_PERSONAL_KEY -ProjectKey $env:FANARTTV_PROJECT_KEY
         }
 
     }

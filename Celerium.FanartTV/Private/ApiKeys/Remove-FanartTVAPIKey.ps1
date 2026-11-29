@@ -1,16 +1,16 @@
 function Remove-FanartTVAPIKey {
 <#
     .SYNOPSIS
-        Removes the FanartTV API key
+        Removes the Fanart.tv API keys
 
     .DESCRIPTION
-        The Remove-FanartTVAPIKey cmdlet removes the FanartTV
-        API key(s) from global variables0
+        The Remove-FanartTVAPIKey cmdlet removes the Fanart.tv personal & project
+        API keys from the global variables
 
     .EXAMPLE
         Remove-FanartTVAPIKey
 
-        Removes the FanartTV API key global variables
+        Removes the Fanart.tv API key global variables
 
     .NOTES
         N/A
@@ -26,18 +26,13 @@ function Remove-FanartTVAPIKey {
 
     process {
 
-        if ($FanartTVModulePersonalApiKey -or $FanartTVModuleProjectApiKey) {
-
-            if ($PSCmdlet.ShouldProcess('FanartTVModulePersonalApiKey')) {
-                Remove-Variable -Name "FanartTVModulePersonalApiKey" -Scope Global -Force
+        if ([bool]$FanartTVModulePersonalApiKey -or [bool]$FanartTVModuleProjectApiKey) {
+            if ($PSCmdlet.ShouldProcess('FanartTVModulePersonalApiKey, FanartTVModuleProjectApiKey')) {
+                Remove-Variable -Name 'FanartTVModulePersonalApiKey' -Scope Global -Force -ErrorAction SilentlyContinue
+                Remove-Variable -Name 'FanartTVModuleProjectApiKey' -Scope Global -Force -ErrorAction SilentlyContinue
             }
-
-            if ($PSCmdlet.ShouldProcess('FanartTVModuleProjectApiKey')) {
-                Remove-Variable -Name "FanartTVModuleProjectApiKey" -Scope Global -Force
-            }
-
         }
-        else { Write-Warning "The FanartTV API keys are not set. Nothing to remove" }
+        else { Write-Warning "The Fanart.tv API keys are not set. Nothing to remove" }
 
     }
 

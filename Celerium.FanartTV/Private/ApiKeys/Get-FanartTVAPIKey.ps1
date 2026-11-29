@@ -1,25 +1,28 @@
 function Get-FanartTVAPIKey {
 <#
     .SYNOPSIS
-        Gets the FanartTV API key
+        Gets the Fanart.tv API keys
 
     .DESCRIPTION
-        The Get-FanartTVAPIKey cmdlet gets the FanartTV API key from
-        the global variable and returns it as a SecureString
+        The Get-FanartTVAPIKey cmdlet gets the Fanart.tv personal & project API keys
+        from the global variables and returns them as an object
+
+        By default the keys are returned as a SecureString, a key that is not set is $null
 
     .PARAMETER AsPlainText
-        Decrypt and return the API key in plain text
+        Decrypt and return the API keys in plain text
 
     .EXAMPLE
         Get-FanartTVAPIKey
 
-        Gets the Api key and returns it as a SecureString
+        Gets the API keys and returns them as an object with the
+        keys as a SecureString
 
     .EXAMPLE
         Get-FanartTVAPIKey -AsPlainText
 
-        Gets and decrypts the API key from the global variable and
-        returns the API key as plain text
+        Gets and decrypts the API keys from the global variables and
+        returns them as an object with the keys as plain text
 
     .NOTES
         N/A
@@ -42,49 +45,42 @@ function Get-FanartTVAPIKey {
 
             if ($FanartTVModulePersonalApiKey -or $FanartTVModuleProjectApiKey) {
 
-                switch ($AsPlainText) {
-                    $true   {
+                if ($AsPlainText) {
 
-                        if ([bool]$FanartTVModulePersonalApiKey) {
-                            $EncryptedPersonalKey = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($FanartTVModulePersonalApiKey)
-                            $DecryptedPersonalKey = ([System.Runtime.InteropServices.Marshal]::PtrToStringBSTR($EncryptedPersonalKey)).ToString()
-                        }
-
-                        if ([bool]$FanartTVModuleProjectApiKey) {
-                            $EncryptedProjectKey = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($FanartTVModuleProjectApiKey)
-                            $DecryptedProjectKey = ([System.Runtime.InteropServices.Marshal]::PtrToStringBSTR($EncryptedProjectKey)).ToString()
-                        }
-
-                        [PSCustomObject]@{
-                            PersonalKey = $DecryptedPersonalKey
-                            ProjectKey  = $DecryptedProjectKey
-                        }
-
+                    if ($FanartTVModulePersonalApiKey) {
+                        $PersonalBSTR       = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($FanartTVModulePersonalApiKey)
+                        $DecryptedPersonal  = [System.Runtime.InteropServices.Marshal]::PtrToStringBSTR($PersonalBSTR)
                     }
-                    $false  {
-                        [PSCustomObject]@{
-                            PersonalKey = $FanartTVModulePersonalApiKey
-                            ProjectKey  = $FanartTVModuleProjectApiKey
-                        }
+
+                    if ($FanartTVModuleProjectApiKey) {
+                        $ProjectBSTR        = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($FanartTVModuleProjectApiKey)
+                        $DecryptedProject   = [System.Runtime.InteropServices.Marshal]::PtrToStringBSTR($ProjectBSTR)
+                    }
+
+                    [PSCustomObject]@{
+                        PersonalKey = $DecryptedPersonal
+                        ProjectKey  = $DecryptedProject
+                    }
+
+                }
+                else {
+                    [PSCustomObject]@{
+                        PersonalKey = $FanartTVModulePersonalApiKey
+                        ProjectKey  = $FanartTVModuleProjectApiKey
                     }
                 }
 
             }
-            else { Write-Warning "The FanartTV API keys are not set. Run Add-FanartTVAPIKey to set the API key" }
+            else { Write-Warning "The Fanart.tv API keys are not set. Run Add-FanartTVAPIKey to set the API keys" }
 
         }
         catch {
             Write-Error $_
         }
         finally {
-            if ([bool]$EncryptedPersonalKey) {
-                [System.Runtime.InteropServices.Marshal]::ZeroFreeBSTR($EncryptedPersonalKey)
-            }
-            if ([bool]$EncryptedProjectKey) {
-                [System.Runtime.InteropServices.Marshal]::ZeroFreeBSTR($EncryptedProjectKey)
-            }
+            if ($PersonalBSTR)  { [System.Runtime.InteropServices.Marshal]::ZeroFreeBSTR($PersonalBSTR) }
+            if ($ProjectBSTR)   { [System.Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ProjectBSTR) }
         }
-
 
     }
 

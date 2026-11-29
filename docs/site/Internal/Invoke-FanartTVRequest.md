@@ -1,143 +1,178 @@
 ---
-external help file: Celerium.FanartTV-help.xml
+document type: cmdlet
+external help file: Celerium.FanartTV-Help.xml
 grand_parent: Internal
+HelpUri: https://celerium.github.io/Celerium.FanartTV/site/Internal/Invoke-FanartTVRequest.html
+Locale: en-US
 Module Name: Celerium.FanartTV
-online version: https://celerium.github.io/Celerium.FanartTV/site/Internal/Invoke-FanartTVRequest.html
 parent: GET
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Invoke-FanartTVRequest
 ---
 
 # Invoke-FanartTVRequest
 
 ## SYNOPSIS
-Makes an API request to FanartTV
+
+Makes an API request to the Fanart.tv API
 
 ## SYNTAX
 
-```powershell
-Invoke-FanartTVRequest [[-Method] <String>] [-ResourceURI] <String> [[-UriFilter] <Hashtable>] [-WhatIf]
- [-Confirm] [<CommonParameters>]
+### __AllParameterSets
+
+```
+Invoke-FanartTVRequest [[-Method] <string>] [-ResourceURI] <string> [[-UriFilter] <hashtable>]
+ [[-Headers] <hashtable>]
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - None
+
 ## DESCRIPTION
-The Invoke-FanartTVRequest cmdlet invokes an API request to the FanartTV API
+
+The Invoke-FanartTVRequest cmdlet invokes an API request to the Fanart.tv API
 
 This is an internal function that is used by all public functions
+
+The Fanart.tv API is read-only, only GET requests are supported.
+Requests that fail
+because of rate limiting or a temporary server error are retried
+
+The project key is sent in the api-key header & the personal key is sent in the
+client-key header, the keys are never added to the url
 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
-Invoke-FanartTVRequest -Method GET -ResourceURI '/passwords' -UriFilter $UriFilter
+Invoke-FanartTVRequest -Method GET -ResourceURI '/movies/550'
 ```
 
-Invoke a rest method against the defined resource using the provided parameters
+Invoke a rest method against the defined resource
 
-Example HashTable:
-    $UriParameters = @{
-        'filter\[id\]'\]               = 123456789
-        'filter\[organization_id\]'\]  = 12345
-    }
+### EXAMPLE 2
+
+```powershell
+Invoke-FanartTVRequest -ResourceURI '/movies/latest' -UriFilter @{ date = 1771657200 }
+```
+
+Invoke a rest method against the defined resource using the provided query parameters
 
 ## PARAMETERS
 
+### -Headers
+
+Hashtable of additional request headers
+
+The api-key & client-key headers cannot be overwritten
+
+```yaml
+Type: System.Collections.Hashtable
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 3
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
 ### -Method
+
 Defines the type of API method to use
 
 Allowed values:
 'GET'
 
 ```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 1
-Default value: GET
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.String
+DefaultValue: GET
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### -ResourceURI
-Defines the resource uri (url) to use when creating the API call
+
+Defines the resource uri (url) path to use when creating the API call
+
+The path is appended to the base URI defined by Add-FanartTVBaseURI
 
 ```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: True
-Position: 2
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 1
+  IsRequired: true
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### -UriFilter
-Hashtable of values to combine a functions parameters with
-the ResourceUri parameter
 
-This allows for the full uri query to occur
+Hashtable of query string parameters to append to the resource uri
 
-The full resource path is made with the following data
-$FanartTVModuleBaseURI + $ResourceURI + ConvertTo-FanartTVQueryString
+Arrays are sent as comma separated lists, dates are converted to UTC,
+and booleans are sent as lowercase true\false values
 
 ```yaml
-Type: Hashtable
-Parameter Sets: (All)
-Aliases:
-
-Required: False
-Position: 3
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -WhatIf
-Shows what would happen if the cmdlet runs.
-The cmdlet is not run.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: wi
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Confirm
-Prompts you for confirmation before running the cmdlet.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: cf
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
+Type: System.Collections.Hashtable
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 2
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ## OUTPUTS
 
 ## NOTES
+
 N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.FanartTV/site/Internal/Invoke-FanartTVRequest.html](https://celerium.github.io/Celerium.FanartTV/site/Internal/Invoke-FanartTVRequest.html)
-
+- [](https://celerium.github.io/Celerium.FanartTV/site/Internal/Invoke-FanartTVRequest.html)

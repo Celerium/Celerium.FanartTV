@@ -1,81 +1,111 @@
 ---
-external help file: Celerium.FanartTV-help.xml
+document type: cmdlet
+external help file: Celerium.FanartTV-Help.xml
 grand_parent: Internal
+HelpUri: https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVAPIKey.html
+Locale: en-US
 Module Name: Celerium.FanartTV
-online version: https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVAPIKey.html
 parent: DELETE
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Remove-FanartTVAPIKey
 ---
 
 # Remove-FanartTVAPIKey
 
 ## SYNOPSIS
-Removes the FanartTV API key
+
+Removes the Fanart.tv API keys
 
 ## SYNTAX
 
-```powershell
-Remove-FanartTVAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
+### Destroy (Default)
+
+```
+Remove-FanartTVAPIKey [-WhatIf] [-Confirm]
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - None
+
 ## DESCRIPTION
-The Remove-FanartTVAPIKey cmdlet removes the FanartTV
-API key(s) from global variables0
+
+The Remove-FanartTVAPIKey cmdlet removes the Fanart.tv personal & project
+API keys from the global variables
 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
 Remove-FanartTVAPIKey
 ```
 
-Removes the FanartTV API key global variables
+Removes the Fanart.tv API key global variables
 
 ## PARAMETERS
 
-### -WhatIf
-Shows what would happen if the cmdlet runs.
-The cmdlet is not run.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: wi
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -Confirm
+
 Prompts you for confirmation before running the cmdlet.
 
 ```yaml
-Type: SwitchParameter
-Parameter Sets: (All)
-Aliases: cf
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases:
+- cf
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
 
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
+### -WhatIf
+
+Runs the command in a mode that only reports what would happen without performing the actions.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases:
+- wi
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
 ## OUTPUTS
 
 ## NOTES
+
 N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVAPIKey.html](https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVAPIKey.html)
-
+- [](https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVAPIKey.html)

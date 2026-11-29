@@ -1,13 +1,13 @@
 function Get-FanartTVLatest {
 <#
     .SYNOPSIS
-        Retrieve the latest fanart images for a specific resource
+        Retrieve the latest fanart images for a specific resource type
 
     .DESCRIPTION
-        The Get-FanartTVLatest cmdlet retrieve the latest fanart
-        images for a specific resource.
+        The Get-FanartTVLatest cmdlet retrieves the latest fanart
+        images for a specific resource type
 
-        Resources are Movies,TV Shows, & Music
+        Resource types are Movies, TV Shows, & Music
 
     .PARAMETER ResourceType
         What type of latest resource to retrieve
@@ -18,12 +18,12 @@ function Get-FanartTVLatest {
     .PARAMETER Date
         Date to return items updated after
 
-        By default, returns movies updated in the last 2 days
+        By default, the API returns items updated in the last 2 days
 
-        Date is converted to Unix timestamp
+        The date is converted to a Unix timestamp (seconds)
 
         Example:
-            2026-02-21 = 1771657200
+            2026-02-21 = 1771632000 (UTC)
 
     .EXAMPLE
         Get-FanartTVLatest -ResourceType Movies
@@ -36,6 +36,12 @@ function Get-FanartTVLatest {
 
         Retrieve all available fanart images for movies updated since
         the defined date
+
+    .EXAMPLE
+        Get-FanartTVLatest -ResourceType 'TV Shows' -Date (Get-Date).AddHours(-12)
+
+        Retrieve all available fanart images for TV shows updated in the
+        past 12 hours
 
     .NOTES
         N/A
@@ -52,12 +58,13 @@ function Get-FanartTVLatest {
 
         [Parameter(Mandatory = $false, ValueFromPipeline = $true)]
         [ValidateNotNull()]
-        [string]$Date
+        [datetime]$Date
     )
 
     begin {
 
         $FunctionName       = $MyInvocation.InvocationName
+        $ParameterName      = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
@@ -72,7 +79,9 @@ function Get-FanartTVLatest {
         }
 
         $UriParameters = @{}
-        if ($Date) {$UriParameters['date']  = ([DateTimeOffset]$Date).ToUnixTimeSeconds() }
+        if ($PSBoundParameters.ContainsKey('Date')) { $UriParameters['date'] = ([DateTimeOffset]$Date).ToUnixTimeSeconds() }
+
+        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
 
         return Invoke-FanartTVRequest -Method GET -ResourceURI $ResourceUri -UriFilter $UriParameters
 
