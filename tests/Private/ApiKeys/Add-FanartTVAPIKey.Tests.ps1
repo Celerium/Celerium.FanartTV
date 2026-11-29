@@ -1,149 +1,236 @@
 <#
-    .SYNOPSIS
-        Pester tests for the Celerium.FanartTV apiKeys functions
+.NOTES
+    Copyright 1990-2027 Celerium
 
-    .DESCRIPTION
-        Pester tests for the Celerium.FanartTV apiKeys functions
+    NAME: Add-FanartTVAPIKey.Tests.ps1
+    Type: PowerShell
 
-    .PARAMETER moduleName
-        The name of the local module to import
+.SYNOPSIS
+    Pester tests for the Add-FanartTVAPIKey, Get-FanartTVAPIKey, Remove-FanartTVAPIKey, & Test-FanartTVAPIKey functions
 
-    .PARAMETER Version
-        The version of the local module to import
+.DESCRIPTION
+    Pester tests for the API key functions
 
-    .PARAMETER buildTarget
-        Which version of the module to run tests against
+    The checks of the 1.x Get-FanartTVAPIKey.Tests.ps1 & Remove-FanartTVAPIKey.Tests.ps1 files are part of this file
 
-        Allowed values:
-            'built', 'notBuilt'
+    No real API calls are made, Invoke-WebRequest is mocked
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\apiKeys\Get-FanartTVAPIKey.Tests.ps1
+.PARAMETER ModuleName
+    The name of the local module to import
 
-        Runs a pester test and outputs simple results
+.PARAMETER Version
+    The version of the local module to import
 
-    .EXAMPLE
-        Invoke-Pester -Path .\Tests\Private\apiKeys\Get-FanartTVAPIKey.Tests.ps1 -Output Detailed
+.PARAMETER BuildTarget
+    Which version of the module to run tests against
 
-        Runs a pester test and outputs detailed results
+    Allowed values:
+        'built', 'notBuilt'
 
-    .INPUTS
-        N/A
-
-    .OUTPUTS
-        N/A
-
-    .NOTES
-        N/A
-
-    .LINK
-        https://celerium.org
+.LINK
+    https://celerium.org
 
 #>
 
-<############################################################################################
-                                        Code
-############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.6.1' }
+#Requires -Modules @{ ModuleName='Pester'; ModuleVersion='6.0.0' }
 
-#Region     [ Parameters ]
-
-#Available in Discovery & Run
 [CmdletBinding()]
 param (
     [Parameter(Mandatory = $false)]
     [ValidateNotNullOrEmpty()]
-    [string]$moduleName = 'Celerium.FanartTV',
+    [string]$ModuleName = 'Celerium.FanartTV',
 
     [Parameter(Mandatory=$true)]
     [ValidateNotNullOrEmpty()]
-    [string]$version,
+    [string]$Version,
 
     [Parameter(Mandatory=$true)]
     [ValidateSet('built','notBuilt')]
-    [string]$buildTarget
+    [string]$BuildTarget
 )
 
-#EndRegion  [ Parameters ]
+BeforeAll {
+    $TestsPath = $PSScriptRoot
+    while ($TestsPath -and -not (Test-Path -Path (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1'))) { $TestsPath = Split-Path -Path $TestsPath -Parent }
+    . (Join-Path -Path $TestsPath -ChildPath 'TestHelper.ps1')
 
-#Region     [ Prerequisites ]
+    Import-TestModule -ModuleName $ModuleName -Version $Version -BuildTarget $BuildTarget
+    Add-FakeHttpException
+}
 
-#Available inside It but NOT Describe or Context
-    BeforeAll {
+AfterAll {
+    Remove-TestModule -ModuleName $ModuleName
+}
 
-        if ($IsWindows -or $PSEdition -eq 'Desktop') {
-            $rootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
-        else{
-            $rootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/tests', [System.StringComparison]::OrdinalIgnoreCase)) )"
-        }
+BeforeDiscovery {
+    $PesterTestName = (Get-Item -Path $PSCommandPath).Name
+}
 
-        switch ($buildTarget) {
-            'built'     { $modulePath = Join-Path -Path $rootPath -ChildPath "\build\$moduleName\$version" }
-            'notBuilt'  { $modulePath = Join-Path -Path $rootPath -ChildPath "$moduleName" }
-        }
+Describe "Testing the API key functions with [ $PesterTestName ]" -Tag @('apiKeys') {
 
-        if (Get-Module -Name $moduleName) {
-            Remove-Module -Name $moduleName -Force
-        }
-
-        $modulePsd1 = Join-Path -Path $modulePath -ChildPath "$moduleName.psd1"
-
-        Import-Module -Name $modulePsd1 -ErrorAction Stop -ErrorVariable moduleError *> $null
-
-
-        if ($moduleError) {
-            $moduleError
-            exit 1
-        }
-
-    }
-
-    AfterAll{
-
+    BeforeEach {
         Remove-FanartTVAPIKey -WarningAction SilentlyContinue
+    }
 
-        if (Get-Module -Name $moduleName) {
-            Remove-Module -Name $moduleName -Force
+    Context "[ Add-FanartTVAPIKey ] testing function" {
+
+        It "Should have an alias of [ Set-FanartTVAPIKey ]" {
+            Get-Alias -Name Set-FanartTVAPIKey | Should -Not -BeNullOrEmpty
+        }
+
+        It "Stores both keys as a SecureString" {
+            Add-FanartTVAPIKey -PersonalKey 'personal123' -ProjectKey 'project123'
+            $Key = Get-FanartTVAPIKey
+            $Key.PersonalKey | Should -BeOfType [System.Security.SecureString]
+            $Key.ProjectKey | Should -BeOfType [System.Security.SecureString]
+        }
+
+        It "Stores only the project key" {
+            Add-FanartTVAPIKey -ProjectKey 'project123'
+            $Key = Get-FanartTVAPIKey -AsPlainText
+            $Key.ProjectKey | Should -BeExactly 'project123'
+            $Key.PersonalKey | Should -BeNullOrEmpty
+        }
+
+        It "Stores only the personal key" {
+            Add-FanartTVAPIKey -PersonalKey 'personal123'
+            $Key = Get-FanartTVAPIKey -AsPlainText
+            $Key.PersonalKey | Should -BeExactly 'personal123'
+            $Key.ProjectKey | Should -BeNullOrEmpty
+        }
+
+        It "Accepts the keys by position, personal key first" {
+            Add-FanartTVAPIKey 'personal123' 'project123'
+            $Key = Get-FanartTVAPIKey -AsPlainText
+            $Key.PersonalKey | Should -Be 'personal123'
+            $Key.ProjectKey | Should -Be 'project123'
+        }
+
+        It "Accepts the project key from the pipeline" {
+            'project123' | Add-FanartTVAPIKey
+            $Key = Get-FanartTVAPIKey -AsPlainText
+            $Key.ProjectKey | Should -Be 'project123'
+            $Key.PersonalKey | Should -BeNullOrEmpty
+        }
+
+        It "Accepts the Fanart.tv key names as aliases" {
+            Add-FanartTVAPIKey -ClientKey 'personal123' -ApiKey 'project123'
+            $Key = Get-FanartTVAPIKey -AsPlainText
+            $Key.PersonalKey | Should -Be 'personal123'
+            $Key.ProjectKey | Should -Be 'project123'
+        }
+
+        It "Accepts SecureString keys" {
+            $Personal   = ConvertTo-SecureString 'secure-personal' -AsPlainText -Force
+            $Project    = ConvertTo-SecureString 'secure-project' -AsPlainText -Force
+            Add-FanartTVAPIKey -PersonalKeySecureString $Personal -ProjectKeySecureString $Project
+            $Key = Get-FanartTVAPIKey -AsPlainText
+            $Key.PersonalKey | Should -Be 'secure-personal'
+            $Key.ProjectKey | Should -Be 'secure-project'
+        }
+
+        It "Prompts for the personal key when no key is provided" {
+            Mock Read-Host -ModuleName $ModuleName { ConvertTo-SecureString 'prompted' -AsPlainText -Force }
+            Add-FanartTVAPIKey
+            (Get-FanartTVAPIKey -AsPlainText).PersonalKey | Should -Be 'prompted'
+            Should -Invoke Read-Host -ModuleName $ModuleName -Times 1 -Exactly
+        }
+
+        It "Throws when the prompt is left empty" {
+            Mock Read-Host -ModuleName $ModuleName { [System.Security.SecureString]::new() }
+            { Add-FanartTVAPIKey } | Should -Throw '*No API key*'
+            Get-FanartTVAPIKey -WarningAction SilentlyContinue | Should -BeNullOrEmpty
+        }
+
+        It "Replaces existing keys, a key that is not defined is removed" {
+            Add-FanartTVAPIKey -PersonalKey 'personal1' -ProjectKey 'project1'
+            Add-FanartTVAPIKey -ProjectKey 'project2'
+            $Key = Get-FanartTVAPIKey -AsPlainText
+            $Key.ProjectKey | Should -Be 'project2'
+            $Key.PersonalKey | Should -BeNullOrEmpty
         }
 
     }
 
-#Available in Describe and Context but NOT It
-#Can be used in [ It ] with [ -TestCases @{ VariableName = $VariableName } ]
-    BeforeDiscovery{
+    Context "[ Get-FanartTVAPIKey ] testing function" {
 
-        $pester_TestName = (Get-Item -Path $PSCommandPath).Name
-        $commandName = $pester_TestName -replace '.Tests.ps1',''
+        It "Warns when no keys are set" {
+            Get-FanartTVAPIKey -WarningVariable KeyWarning -WarningAction SilentlyContinue | Should -BeNullOrEmpty
+            $KeyWarning | Should -Not -BeNullOrEmpty
+        }
+
+        It "Returns plain text with -AsPlainText" {
+            Add-FanartTVAPIKey -PersonalKey 'personal123' -ProjectKey 'project123'
+            $Key = Get-FanartTVAPIKey -AsPlainText
+            $Key.PersonalKey | Should -BeExactly 'personal123'
+            $Key.ProjectKey | Should -BeExactly 'project123'
+        }
 
     }
 
-#EndRegion  [ Prerequisites ]
+    Context "[ Remove-FanartTVAPIKey ] testing function" {
 
-
-Describe "Testing the [ $buildTarget ] version of [ $commandName ] functions with [ $pester_TestName ]" -Tag @('apiKeys') {
-
-    Context "[ $commandName ] testing functions" {
-
-        It "[ $commandName ] should have an alias of [ Set-FanartTVAPIKey ]" {
-            Get-Alias -Name Set-FanartTVAPIKey | Should -BeTrue
+        It "Removes both keys" {
+            Add-FanartTVAPIKey -PersonalKey 'personal123' -ProjectKey 'project123'
+            Remove-FanartTVAPIKey
+            Get-FanartTVAPIKey -WarningAction SilentlyContinue | Should -BeNullOrEmpty
+            Get-Variable -Name FanartTVModulePersonalApiKey -Scope Global -ErrorAction SilentlyContinue | Should -BeNullOrEmpty
+            Get-Variable -Name FanartTVModuleProjectApiKey -Scope Global -ErrorAction SilentlyContinue | Should -BeNullOrEmpty
         }
 
-        It "[ -PersonalKey ] should not be null" {
-            Add-FanartTVAPIKey -PersonalKey 12345
-            (Get-FanartTVAPIKey).PersonalKey | Should -Not -BeNullOrEmpty
+        It "Removes a single key without an error" {
+            Add-FanartTVAPIKey -ProjectKey 'project123'
+            { Remove-FanartTVAPIKey -ErrorAction Stop } | Should -Not -Throw
+            Get-FanartTVAPIKey -WarningAction SilentlyContinue | Should -BeNullOrEmpty
         }
 
-        It "[ -ProjectKey ] should not be null" {
-            Add-FanartTVAPIKey -ProjectKey 12345
-            (Get-FanartTVAPIKey).ProjectKey | Should -Not -BeNullOrEmpty
+        It "Warns when there is nothing to remove" {
+            Remove-FanartTVAPIKey -WarningVariable RemoveWarning -WarningAction SilentlyContinue
+            $RemoveWarning | Should -Not -BeNullOrEmpty
         }
 
-        It "[ -ProjectKey ] should not be null" {
-            Add-FanartTVAPIKey -PersonalKey 12345 -ProjectKey 12345
-            (Get-FanartTVAPIKey).PersonalKey | Should -Not -BeNullOrEmpty
-            (Get-FanartTVAPIKey).ProjectKey | Should -Not -BeNullOrEmpty
+        It "Honors -WhatIf" {
+            Add-FanartTVAPIKey -ProjectKey 'project123'
+            Remove-FanartTVAPIKey -WhatIf
+            (Get-FanartTVAPIKey -AsPlainText).ProjectKey | Should -Be 'project123'
+        }
+
+    }
+
+    Context "[ Test-FanartTVAPIKey ] testing function" {
+
+        BeforeEach {
+            Add-FanartTVBaseURI -BaseURI 'https://api.example.org'
+        }
+
+        It "Writes an error when the API keys are not set" {
+            Test-FanartTVAPIKey -ErrorVariable TestError -ErrorAction SilentlyContinue | Should -BeNullOrEmpty
+            $TestError | Should -Not -BeNullOrEmpty
+        }
+
+        It "Returns the status code of a successful request" {
+            Mock Invoke-WebRequest -ModuleName $ModuleName { [PSCustomObject]@{ StatusCode = 200; StatusDescription = 'OK' } }
+            Add-FanartTVAPIKey -PersonalKey 'personal123' -ProjectKey 'project123'
+
+            $Result = Test-FanartTVAPIKey
+            $Result.StatusCode | Should -Be 200
+            $Result.URI | Should -Be 'https://api.example.org/v3.2/movies/550'
+
+            Should -Invoke Invoke-WebRequest -ModuleName $ModuleName -Times 1 -Exactly -ParameterFilter {
+                $Method -eq 'GET' -and $Headers['api-key'] -eq 'project123' -and $Headers['client-key'] -eq 'personal123'
+            }
+        }
+
+        It "Returns the status code of a failed request" {
+            Mock Invoke-WebRequest -ModuleName $ModuleName {
+                $Ex = [FakeHttpException]::new('Unauthorized')
+                $Ex.Response = [PSCustomObject]@{ StatusCode = 401; StatusDescription = 'Unauthorized'; ReasonPhrase = 'Unauthorized' }
+                throw $Ex
+            }
+            Add-FanartTVAPIKey -ProjectKey 'invalid'
+
+            (Test-FanartTVAPIKey).StatusCode | Should -Be 401
         }
 
     }

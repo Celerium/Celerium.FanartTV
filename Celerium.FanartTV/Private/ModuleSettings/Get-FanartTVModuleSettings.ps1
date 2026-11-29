@@ -35,7 +35,7 @@ function Get-FanartTVModuleSettings {
             $env:USERPROFILE\Celerium.FanartTV\config.psd1
 
     .EXAMPLE
-        Get-FanartTVModuleSettings -FanartTVConfigPath C:\Celerium.FanartTV -FanartTVConfigFile MyConfig.psd1 -openConfFile
+        Get-FanartTVModuleSettings -FanartTVConfigPath C:\Celerium.FanartTV -FanartTVConfigFile MyConfig.psd1 -OpenConfigFile
 
         Opens the configuration file from the defined location in the default editor
 
@@ -52,12 +52,15 @@ function Get-FanartTVModuleSettings {
     [CmdletBinding(DefaultParameterSetName = 'Index')]
     Param (
         [Parameter()]
+        [Alias('FanartTVConfPath')]
         [string]$FanartTVConfigPath = $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.FanartTV"}else{".Celerium.FanartTV"}) ),
 
         [Parameter()]
+        [Alias('FanartTVConfFile')]
         [string]$FanartTVConfigFile = 'config.psd1',
 
         [Parameter()]
+        [Alias('OpenConfFile')]
         [switch]$OpenConfigFile
     )
 

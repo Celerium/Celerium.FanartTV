@@ -4,7 +4,7 @@ function Get-FanartTVMusic {
         Retrieve all available music artist and album images
 
     .DESCRIPTION
-        The Get-FanartTVMusic cmdlet retrieve all available
+        The Get-FanartTVMusic cmdlet retrieves all available
         music artist and album images
 
     .PARAMETER ImageType
@@ -52,12 +52,14 @@ function Get-FanartTVMusic {
         [string]$ImageType,
 
         [Parameter(Mandatory = $true, ValueFromPipeline = $true)]
+        [ValidateNotNullOrEmpty()]
         [string]$ID
     )
 
     begin {
 
         $FunctionName       = $MyInvocation.InvocationName
+        $ParameterName      = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
@@ -66,10 +68,12 @@ function Get-FanartTVMusic {
         Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
         switch ($ImageType) {
-            'Artist'{ $ResourceUri = "/music/$ID" }
-            'Album' { $ResourceUri = "/music/albums/$ID" }
-            'Label' { $ResourceUri = "/music/labels/$ID" }
+            'Artist'{ $ResourceUri = "/music/$([System.Uri]::EscapeDataString($ID))" }
+            'Album' { $ResourceUri = "/music/albums/$([System.Uri]::EscapeDataString($ID))" }
+            'Label' { $ResourceUri = "/music/labels/$([System.Uri]::EscapeDataString($ID))" }
         }
+
+        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
 
         return Invoke-FanartTVRequest -Method GET -ResourceURI $ResourceUri
 

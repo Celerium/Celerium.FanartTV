@@ -1,14 +1,14 @@
 <#
 .NOTES
-    Copyright 1990-2024 Celerium
+    Copyright 1990-2027 Celerium
 
-    NAME: Invoke-moduleBuild.ps1
+    NAME: Invoke-ModuleBuild.ps1
     Type: PowerShell
 
         AUTHOR:  David Schulte
         DATE:    2023-04-1
         EMAIL:   celerium@Celerium.org
-        Updated: 2023-09-16
+        Updated: 2026-11-21
 
     TODO:
 
@@ -16,10 +16,15 @@
     Builds & prepares a PowerShell module for deployment
 
 .DESCRIPTION
-    The Invoke-moduleBuild.ps1 script builds & prepares a PowerShell
+    The Invoke-ModuleBuild.ps1 script builds & prepares a PowerShell
     module for deployment
 
-.PARAMETER moduleName
+    The built module (build\<ModuleName>\<Version>) contains the module manifest & a single
+    .psm1 file with every private & public function
+
+    Fanart.tv does not publish a downloadable OpenAPI spec, so no spec is included in the built module
+
+.PARAMETER ModuleName
     The name of the module to build
 
     Example: Celerium.FanartTV
@@ -31,7 +36,7 @@
     Overrides the VersionedOutputDirectory, producing an OutputDirectory without a version number as the last folder
 
 .EXAMPLE
-    .\Invoke-moduleBuild.ps1 -Version 1.2.3
+    .\Invoke-ModuleBuild.ps1 -Version 1.2.3
 
     Compiles the module files located in ..\moduleName and builds
     a combined module in ...\build\moduleName\1.2.3
@@ -51,9 +56,7 @@
                                         Code
 ############################################################################################>
 #Requires -Version 5.1
-#Requires -Modules @{ ModuleName="ModuleBuilder";   ModuleVersion="3.1.0" }
-#Requires -Modules @{ ModuleName="Pester";          ModuleVersion="5.5.0" }
-#Requires -Modules @{ ModuleName="platyPS";         ModuleVersion="0.14.2" }
+#Requires -Modules @{ ModuleName="ModuleBuilder";   ModuleVersion="3.2.18" }
 
 #Region  [ Parameters ]
 
@@ -61,7 +64,7 @@
     param (
         [Parameter(Mandatory = $false)]
         [ValidateNotNullOrEmpty()]
-        [string]$moduleName = 'Celerium.FanartTV',
+        [string]$ModuleName = 'Celerium.FanartTV',
 
         [Parameter(Mandatory=$true)]
         [ValidateNotNullOrEmpty()]
@@ -87,18 +90,13 @@ $StartDate = Get-Date
 
 try {
 
-    if ($IsWindows -or $PSEdition -eq 'Desktop') {
-        $rootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('\build', [System.StringComparison]::OrdinalIgnoreCase)) )"
-    }
-    else{
-        $rootPath = "$( $PSCommandPath.Substring(0, $PSCommandPath.IndexOf('/build', [System.StringComparison]::OrdinalIgnoreCase)) )"
-    }
+    $RootPath = Split-Path -Path $PSScriptRoot -Parent
 
-    $modulePath         = Join-Path -Path $rootPath -ChildPath $moduleName
-    $SourcePath         = Join-Path -Path $modulePath -ChildPath "$moduleName.psd1"
-    $OutputDirectory    = Join-Path -Path $rootPath -ChildPath "build"
+    $ModulePath         = Join-Path -Path $RootPath -ChildPath $ModuleName
+    $SourcePath         = Join-Path -Path $ModulePath -ChildPath "$ModuleName.psd1"
+    $OutputDirectory    = Join-Path -Path $RootPath -ChildPath "build"
 
-    $params = @{
+    $Params = @{
         SourcePath      = $SourcePath
         OutputDirectory = $OutputDirectory
         Version         = $Version
@@ -106,13 +104,13 @@ try {
         UnversionedOutputDirectory = $UnversionedOutputDirectory
     }
 
-    Build-Module @params -Verbose
+    Build-Module @Params -Verbose
 
     #Replace & comment out NestedModules from nonBuilt module
-    $modulePath_Built = Join-Path -Path $OutputDirectory -ChildPath "$moduleName\$Version\$moduleName.psd1"
-
-    Update-Metadata -Path $modulePath_Built -PropertyName NestedModules -Value  @()
-    (Get-Content -Path $modulePath_Built -Raw) -replace 'NestedModules = @\(\)', '# NestedModules = @()' | Set-Content -Path $modulePath_Built
+    $ModulePathBuilt = if ($UnversionedOutputDirectory) { Join-Path -Path (Join-Path -Path $OutputDirectory -ChildPath $ModuleName) -ChildPath "$ModuleName.psd1" }
+                        else { Join-Path -Path (Join-Path -Path (Join-Path -Path $OutputDirectory -ChildPath $ModuleName) -ChildPath $Version) -ChildPath "$ModuleName.psd1" }
+    Update-Metadata -Path $ModulePathBuilt -PropertyName NestedModules -Value  @()
+    (Get-Content -Path $ModulePathBuilt -Raw) -replace 'NestedModules = @\(\)', '# NestedModules = @()' | Set-Content -Path $ModulePathBuilt
 
 }
 catch {

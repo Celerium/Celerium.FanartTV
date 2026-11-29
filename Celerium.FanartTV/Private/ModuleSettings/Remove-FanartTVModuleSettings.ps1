@@ -48,6 +48,7 @@ function Remove-FanartTVModuleSettings {
     [CmdletBinding(DefaultParameterSetName = 'Destroy',SupportsShouldProcess, ConfirmImpact = 'None')]
     Param (
         [Parameter()]
+        [Alias('FanartTVConfPath')]
         [string]$FanartTVConfigPath = $(Join-Path -Path $home -ChildPath $(if ($IsWindows -or $PSEdition -eq 'Desktop') {"Celerium.FanartTV"}else{".Celerium.FanartTV"}) ),
 
         [Parameter()]
@@ -63,8 +64,8 @@ function Remove-FanartTVModuleSettings {
             Remove-Item -Path $FanartTVConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
 
             If ($AndVariables) {
-                Remove-FanartTVApiKey
-                Remove-FanartTVBaseUri
+                Remove-FanartTVAPIKey
+                Remove-FanartTVBaseURI
             }
 
             if ($WhatIfPreference -eq $false) {

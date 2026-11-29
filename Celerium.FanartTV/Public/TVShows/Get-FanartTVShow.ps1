@@ -4,7 +4,7 @@ function Get-FanartTVShow {
         Retrieve all available fanart images for a specific TV Show
 
     .DESCRIPTION
-        The Get-FanartTVShow cmdlet retrieve all available
+        The Get-FanartTVShow cmdlet retrieves all available
         fanart images for a specific TV Show
 
     .PARAMETER ID
@@ -28,12 +28,14 @@ function Get-FanartTVShow {
     [CmdletBinding(DefaultParameterSetName = 'Index')]
     Param (
         [Parameter(Mandatory = $true, ValueFromPipeline = $true)]
+        [ValidateNotNullOrEmpty()]
         [string]$ID
     )
 
     begin {
 
         $FunctionName       = $MyInvocation.InvocationName
+        $ParameterName      = $FunctionName + '_Parameters' -replace '-','_'
 
     }
 
@@ -41,7 +43,9 @@ function Get-FanartTVShow {
 
         Write-Verbose "[ $FunctionName ] - Running the [ $($PSCmdlet.ParameterSetName) ] parameterSet"
 
-        $ResourceUri = "/tv/$ID"
+        $ResourceUri = "/tv/$([System.Uri]::EscapeDataString($ID))"
+
+        Set-Variable -Name $ParameterName -Value $PSBoundParameters -Scope Global -Force -Confirm:$false
 
         return Invoke-FanartTVRequest -Method GET -ResourceURI $ResourceUri
 

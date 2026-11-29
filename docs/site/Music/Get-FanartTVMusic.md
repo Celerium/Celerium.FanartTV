@@ -1,31 +1,43 @@
 ---
-external help file: Celerium.FanartTV-help.xml
+document type: cmdlet
+external help file: Celerium.FanartTV-Help.xml
 grand_parent: Music
+HelpUri: https://celerium.github.io/Celerium.FanartTV/site/Music/Get-FanartTVMusic.html
+Locale: en-US
 Module Name: Celerium.FanartTV
-online version: https://celerium.github.io/Celerium.FanartTV/site/Music/Get-FanartTVMusic.html
 parent: GET
-schema: 2.0.0
+PlatyPS schema version: 2024-05-01
 title: Get-FanartTVMusic
 ---
 
 # Get-FanartTVMusic
 
 ## SYNOPSIS
+
 Retrieve all available music artist and album images
 
 ## SYNTAX
 
-```powershell
-Get-FanartTVMusic [-ImageType] <String> [-ID] <String> [<CommonParameters>]
+### Index (Default)
+
+```
+Get-FanartTVMusic [-ImageType] <string> [-ID] <string>
 ```
 
+## ALIASES
+
+This cmdlet has the following aliases,
+  - None
+
 ## DESCRIPTION
-The Get-FanartTVMusic cmdlet retrieve all available
+
+The Get-FanartTVMusic cmdlet retrieves all available
 music artist and album images
 
 ## EXAMPLES
 
 ### EXAMPLE 1
+
 ```powershell
 Get-FanartTVMusic -ImageType Artist -ID 20244d07-534f-4eff-b4d4-930878889970
 ```
@@ -33,6 +45,7 @@ Get-FanartTVMusic -ImageType Artist -ID 20244d07-534f-4eff-b4d4-930878889970
 Retrieve all available fanart artist images for a specific music artist
 
 ### EXAMPLE 2
+
 ```powershell
 Get-FanartTVMusic -ImageType Album -ID 70816f08-b7d1-4e77-817e-8c1426751de0
 ```
@@ -40,6 +53,7 @@ Get-FanartTVMusic -ImageType Album -ID 70816f08-b7d1-4e77-817e-8c1426751de0
 Retrieve all available fanart album images for a specific music album
 
 ### EXAMPLE 3
+
 ```powershell
 Get-FanartTVMusic -ImageType Label -ID be994c3e-0527-404f-b8f9-455e217e83d2
 ```
@@ -48,25 +62,8 @@ Retrieve all available fanart label images for a specific music label
 
 ## PARAMETERS
 
-### -ImageType
-What type of image to retrieve
-
-Allowed values:
-    'Artist','Album','Label'
-
-```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
-
-Required: True
-Position: 1
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -ID
+
 MusicBrainz Artist ID (MBID)
 MusicBrainz Release Group ID
 MusicBrainz Label ID
@@ -77,28 +74,66 @@ Examples:
     Label   - be994c3e-0527-404f-b8f9-455e217e83d2 - MusicBrainz Label ID (Profile Records)
 
 ```yaml
-Type: String
-Parameter Sets: (All)
-Aliases:
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 1
+  IsRequired: true
+  ValueFromPipeline: true
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
 
-Required: True
-Position: 2
-Default value: None
-Accept pipeline input: True (ByValue)
-Accept wildcard characters: False
+### -ImageType
+
+What type of image to retrieve
+
+Allowed values:
+    'Artist','Album','Label'
+
+```yaml
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: true
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
 ```
 
 ### CommonParameters
-This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
+
+This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
+
+### System.String
+
+{{ Fill in the Description }}
 
 ## OUTPUTS
 
 ## NOTES
+
 N/A
+
 
 ## RELATED LINKS
 
-[https://celerium.github.io/Celerium.FanartTV/site/Music/Get-FanartTVMusic.html](https://celerium.github.io/Celerium.FanartTV/site/Music/Get-FanartTVMusic.html)
-
+- [](https://celerium.github.io/Celerium.FanartTV/site/Music/Get-FanartTVMusic.html)
