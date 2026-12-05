@@ -1,9 +1,9 @@
 ---
 document type: module
 Help Version: 1.0.0.0
-HelpInfoUri: 
+HelpInfoUri: ''
 Locale: en-US
-Module Guid: c12d6f12-8556-4172-a5d5-45d079b0c5f5
+Module Guid: 00000000-0000-0000-0000-000000000000
 Module Name: Celerium.FanartTV
 PlatyPS schema version: 2024-05-01
 title: Celerium.FanartTV Module
@@ -14,7 +14,7 @@ parent: Home
 
 ## Description
 
-This module provides a PowerShell wrapper for the Fanart.tv API (v3.2). The Fanart.tv API provides access to a vast collection of high-quality images for movies, TV shows, and music artists. The API is read-only, every function is a Get-FanartTV* function
+{{ Add module description here. }}
 
 ## Celerium.FanartTV
 

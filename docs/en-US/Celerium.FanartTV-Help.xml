@@ -1,0 +1,1926 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>Add-FanartTVAPIKey</command:name>
+      <maml:description>
+        <maml:para>Sets the API keys used to authenticate all API calls</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>FanartTVAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-FanartTVAPIKey cmdlet sets the personal and\or project API keys which
+are used to authenticate all API calls made to the Fanart.tv API
+
+The keys are stored in memory as a SecureString.
+At least one key is required,
+a key that is not defined is removed so the keys of an earlier call are never mixed
+
+Fanart.tv API keys are created at https://fanart.tv/get-an-api-key/
+
+    Project key     - Sent as the api-key, identifies the project or application
+    Personal key    - Sent as the client-key, identifies the user
+
+When both keys are provided, the personal key determines the access tier
+(2-day delay instead of 7-day)</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-FanartTVAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="ClientKey" required="false" variableLength="false" globbing="false">
+          <maml:name>PersonalKey</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="ApiKey" required="false" variableLength="false" globbing="false">
+          <maml:name>ProjectKey</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Add-FanartTVAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>PersonalKeySecureString</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">securestring</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Security.SecureString</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>ProjectKeySecureString</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">securestring</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Security.SecureString</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="ClientKey" required="false" variableLength="false" globbing="false">
+        <maml:name>PersonalKey</maml:name>
+        <maml:description>
+          <maml:para>Defines your personal API key (client key) as plain text</maml:para>
+          <maml:para>If no key is defined the cmdlet will prompt you to enter the personal key
+which will be stored as a SecureString</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>PersonalKeySecureString</maml:name>
+        <maml:description>
+          <maml:para>Input a SecureString object containing the personal API key</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Security.SecureString</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Security.SecureString</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue)" position="1" aliases="ApiKey" required="false" variableLength="false" globbing="false">
+        <maml:name>ProjectKey</maml:name>
+        <maml:description>
+          <maml:para>Defines your project API key (api key) as plain text</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>ProjectKeySecureString</maml:name>
+        <maml:description>
+          <maml:para>Input a SecureString object containing the project API key</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Security.SecureString</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Security.SecureString</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-FanartTVAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Prompts to enter in the personal API key which will be
+stored as a SecureString</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-FanartTVAPIKey -ProjectKey 8765309
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Adds the project key which will be stored as a SecureString</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-FanartTVAPIKey -PersonalKey 123456 -ProjectKey 8765309
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Adds both project &amp; personal keys which will be
+stored as a SecureString</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 4 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-FanartTVAPIKey -ProjectKeySecureString (Read-Host -AsSecureString)
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Stores an existing SecureString object as the project key</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Add-FanartTVAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Add-FanartTVAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Add-FanartTVBaseURI</command:name>
+      <maml:description>
+        <maml:para>Sets the base URI for the Fanart.tv API connection</maml:para>
+      </maml:description>
+      <command:verb>Add</command:verb>
+      <command:noun>FanartTVBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Add-FanartTVBaseURI cmdlet sets the base URI which is used
+to construct the full URI for all API calls
+
+The API version is appended to the base URI.
+When the base URI already ends
+with an API version such as /v3.2, the version is not appended again</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Add-FanartTVBaseURI</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BaseURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Version</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BaseURI</maml:name>
+        <maml:description>
+          <maml:para>Sets the base URI for the Fanart.tv API connection.
+Helpful
+if using a custom API gateway</maml:para>
+          <maml:para>The URL must use https</maml:para>
+          <maml:para>The default value is 'https://webservice.fanart.tv'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Version</maml:name>
+        <maml:description>
+          <maml:para>Sets the API version to use</maml:para>
+          <maml:para>Note: Module was built and tested on v3.2 only</maml:para>
+          <maml:para>The default value is 'v3.2'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-FanartTVBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI will use https://webservice.fanart.tv/v3.2</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Add-FanartTVBaseURI -BaseURI 'https://gateway.celerium.org'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI will use https://gateway.celerium.org/v3.2</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+'https://webservice.fanart.tv/v3.2' | Add-FanartTVBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The base URI is passed in from the pipeline and will use https://webservice.fanart.tv/v3.2</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Add-FanartTVBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Add-FanartTVBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>ConvertTo-FanartTVQueryString</command:name>
+      <maml:description>
+        <maml:para>Converts uri filter parameters into a query string</maml:para>
+      </maml:description>
+      <command:verb>ConvertTo</command:verb>
+      <command:noun>FanartTVQueryString</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The ConvertTo-FanartTVQueryString cmdlet converts &amp; formats a hashtable
+of parameters into a url encoded query string that is later appended to
+the resource uri of an API call
+
+This is an internal helper function that is used by Invoke-FanartTVRequest
+
+Conversion rules:
+    - $null values are skipped
+    - Arrays are sent as comma separated lists
+    - Dates are converted to UTC and formatted as yyyy-MM-ddTHH:mm:ss.fffZ
+    - Booleans are sent as lowercase true\false
+    - Hashtables &amp; objects are sent as compressed JSON</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>ConvertTo-FanartTVQueryString</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>UriFilter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>MultiValueParameter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>MultiValueParameter</maml:name>
+        <maml:description>
+          <maml:para>Defines the names of the UriFilter keys that must be sent as repeated
+key\value pairs instead of a comma separated list</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>UriFilter</maml:name>
+        <maml:description>
+          <maml:para>Hashtable of query string parameters</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-FanartTVQueryString -UriFilter @{ date = 1771657200; ids = 1,2,3 }
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 'date=1771657200&amp;ids=1,2,3'</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-FanartTVQueryString -UriFilter @{ states = 'active','expired' } -MultiValueParameter 'states'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Returns 'states=active&amp;states=expired'</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/ConvertTo-FanartTVQueryString.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/ConvertTo-FanartTVQueryString.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Export-FanartTVModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Exports the Fanart.tv BaseURI, API, &amp; JSON configuration information to file</maml:para>
+      </maml:description>
+      <command:verb>Export</command:verb>
+      <command:noun>FanartTVModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Export-FanartTVModuleSettings cmdlet exports the Fanart.tv BaseURI, API, &amp; JSON configuration information to file
+
+Making use of PowerShell's System.Security.SecureString type, exporting module settings encrypts your API keys in a format
+that can only be unencrypted with the your Windows account as this encryption is tied to your user principal
+This means that you cannot copy your configuration file to another computer or user account and expect it to work
+
+On Linux &amp; macOS the SecureString is NOT encrypted, it is recommended to use the FANARTTV_BASE_URI,
+FANARTTV_PROJECT_KEY, &amp; FANARTTV_PERSONAL_KEY environment variables or a secret store instead</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Export-FanartTVModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>FanartTVConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>FanartTVConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>FanartTVConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the Fanart.tv configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>FanartTVConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the Fanart.tv configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.FanartTV</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-FanartTVModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the BaseURI, API keys, and JSON depth are set then exports their values
+to the current user's Fanart.tv configuration file located at:
+    $env:USERPROFILE\Celerium.FanartTV\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Export-FanartTVModuleSettings -FanartTVConfigPath C:\Celerium.FanartTV -FanartTVConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the BaseURI, API keys, and JSON depth are set then exports their values
+to the current user's Fanart.tv configuration file located at:
+    C:\Celerium.FanartTV\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Export-FanartTVModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Export-FanartTVModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FanartTVAPIKey</command:name>
+      <maml:description>
+        <maml:para>Gets the Fanart.tv API keys</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FanartTVAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FanartTVAPIKey cmdlet gets the Fanart.tv personal &amp; project API keys
+from the global variables and returns them as an object
+
+By default the keys are returned as a SecureString, a key that is not set is $null</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FanartTVAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AsPlainText</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AsPlainText</maml:name>
+        <maml:description>
+          <maml:para>Decrypt and return the API keys in plain text</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the API keys and returns them as an object with the
+keys as a SecureString</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVAPIKey -AsPlainText
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets and decrypts the API keys from the global variables and
+returns them as an object with the keys as plain text</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Get-FanartTVAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Get-FanartTVAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FanartTVBaseURI</command:name>
+      <maml:description>
+        <maml:para>Shows the FanartTV base URI</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FanartTVBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FanartTVBaseURI cmdlet shows the FanartTV
+base URI from the global variable</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FanartTVBaseURI</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Shows the FanartTV base URI value defined in the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Get-FanartTVBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Get-FanartTVBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FanartTVLatest</command:name>
+      <maml:description>
+        <maml:para>Retrieve the latest fanart images for a specific resource type</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FanartTVLatest</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FanartTVLatest cmdlet retrieves the latest fanart
+images for a specific resource type
+
+Resource types are Movies, TV Shows, &amp; Music</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FanartTVLatest</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ResourceType</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Date</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
+          <dev:type>
+            <maml:name>System.DateTime</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Date</maml:name>
+        <maml:description>
+          <maml:para>Date to return items updated after</maml:para>
+          <maml:para>By default, the API returns items updated in the last 2 days</maml:para>
+          <maml:para>The date is converted to a Unix timestamp (seconds)</maml:para>
+          <maml:para>Example:
+    2026-02-21 = 1771632000 (UTC)</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.DateTime</command:parameterValue>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ResourceType</maml:name>
+        <maml:description>
+          <maml:para>What type of latest resource to retrieve</maml:para>
+          <maml:para>Allowed values:
+    'Movies','TV Shows','Music'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.DateTime</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVLatest -ResourceType Movies
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Retrieve all available fanart images for movies updated in the
+past 2 days</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVLatest -ResourceType Movies -Date '2026-02-01'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Retrieve all available fanart images for movies updated since
+the defined date</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVLatest -ResourceType 'TV Shows' -Date (Get-Date).AddHours(-12)
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Retrieve all available fanart images for TV shows updated in the
+past 12 hours</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Latest/Get-FanartTVLatest.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Latest/Get-FanartTVLatest.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FanartTVModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Gets the saved FanartTV configuration settings</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FanartTVModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FanartTVModuleSettings cmdlet gets the saved FanartTV configuration settings
+from the local system
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.FanartTV</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FanartTVModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>FanartTVConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>FanartTVConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>OpenConfigFile</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>FanartTVConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the FanartTV configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>FanartTVConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the FanartTV configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.FanartTV</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="OpenConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>OpenConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Opens the FanartTV configuration file</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Gets the contents of the configuration file that was created with the
+Export-FanartTVModuleSettings</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the FanartTV configuration file is:
+    $env:USERPROFILE\Celerium.FanartTV\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVModuleSettings -FanartTVConfigPath C:\Celerium.FanartTV -FanartTVConfigFile MyConfig.psd1 -OpenConfigFile
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Opens the configuration file from the defined location in the default editor</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the FanartTV configuration file in this example is:
+    C:\Celerium.FanartTV\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Get-FanartTVModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Get-FanartTVModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FanartTVMovie</command:name>
+      <maml:description>
+        <maml:para>Retrieve all available fanart images for a specific movie</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FanartTVMovie</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FanartTVMovie cmdlet retrieves all available
+fanart images for a specific movie</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FanartTVMovie</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ID</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ID</maml:name>
+        <maml:description>
+          <maml:para>Movie identifier (TMDB ID or IMDB ID with 'tt' prefix)</maml:para>
+          <maml:para>Examples:
+    550 - TMDB ID (Fight Club)
+    tt0137523 - IMDB ID (Fight Club)</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVMovie -ID 550
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Retrieve all available fanart images for a specific movie</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Movies/Get-FanartTVMovie.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Movies/Get-FanartTVMovie.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FanartTVMusic</command:name>
+      <maml:description>
+        <maml:para>Retrieve all available music artist and album images</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FanartTVMusic</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FanartTVMusic cmdlet retrieves all available
+music artist and album images</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FanartTVMusic</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ImageType</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ID</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ID</maml:name>
+        <maml:description>
+          <maml:para>MusicBrainz Artist ID (MBID)
+MusicBrainz Release Group ID
+MusicBrainz Label ID</maml:para>
+          <maml:para>Examples:
+    Artist  - 20244d07-534f-4eff-b4d4-930878889970 - MusicBrainz ID (Taylor Swift)
+    Album   - 70816f08-b7d1-4e77-817e-8c1426751de0 - MusicBrainz Release Group ID (Taylor Swift)
+    Label   - be994c3e-0527-404f-b8f9-455e217e83d2 - MusicBrainz Label ID (Profile Records)</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ImageType</maml:name>
+        <maml:description>
+          <maml:para>What type of image to retrieve</maml:para>
+          <maml:para>Allowed values:
+    'Artist','Album','Label'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVMusic -ImageType Artist -ID 20244d07-534f-4eff-b4d4-930878889970
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Retrieve all available fanart artist images for a specific music artist</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVMusic -ImageType Album -ID 70816f08-b7d1-4e77-817e-8c1426751de0
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Retrieve all available fanart album images for a specific music album</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 3 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVMusic -ImageType Label -ID be994c3e-0527-404f-b8f9-455e217e83d2
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Retrieve all available fanart label images for a specific music label</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Music/Get-FanartTVMusic.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Music/Get-FanartTVMusic.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-FanartTVShow</command:name>
+      <maml:description>
+        <maml:para>Retrieve all available fanart images for a specific TV Show</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>FanartTVShow</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Get-FanartTVShow cmdlet retrieves all available
+fanart images for a specific TV Show</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-FanartTVShow</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ID</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ID</maml:name>
+        <maml:description>
+          <maml:para>TV Show identifier (TVDB ID)</maml:para>
+          <maml:para>Examples:
+    76703 - TVDB ID (Pokemon)</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>{{ Fill in the Description }}</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Get-FanartTVShow -ID 76703
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Retrieve all available fanart images for a specific TV Show</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/TVShows/Get-FanartTVShow.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/TVShows/Get-FanartTVShow.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Import-FanartTVModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Imports the Fanart.tv BaseURI, API, &amp; JSON configuration information to the current session</maml:para>
+      </maml:description>
+      <command:verb>Import</command:verb>
+      <command:noun>FanartTVModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Import-FanartTVModuleSettings cmdlet imports the Fanart.tv BaseURI, API, &amp; JSON configuration
+information stored in the Fanart.tv configuration file to the users current session
+
+By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.FanartTV
+
+When no configuration file exists the default base URI (https://webservice.fanart.tv/v3.2) is used
+
+The FANARTTV_BASE_URI, FANARTTV_PROJECT_KEY, &amp; FANARTTV_PERSONAL_KEY environment variables
+are also supported and take precedence over the values stored in the configuration file</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Import-FanartTVModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>FanartTVConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+          <maml:name>FanartTVConfigFile</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+        <maml:name>FanartTVConfigFile</maml:name>
+        <maml:description>
+          <maml:para>Define the name of the Fanart.tv configuration file</maml:para>
+          <maml:para>By default the configuration file is named:
+    config.psd1</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>FanartTVConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location to store the Fanart.tv configuration file</maml:para>
+          <maml:para>By default the configuration file is stored in the following location:
+    $env:USERPROFILE\Celerium.FanartTV</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-FanartTVModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the configuration file created with the Export-FanartTVModuleSettings cmdlet exists
+then imports the stored data into the current users session</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the Fanart.tv configuration file is:
+    $env:USERPROFILE\Celerium.FanartTV\config.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Import-FanartTVModuleSettings -FanartTVConfigPath C:\Celerium.FanartTV -FanartTVConfigFile MyConfig.psd1
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Validates that the configuration file created with the Export-FanartTVModuleSettings cmdlet exists
+then imports the stored data into the current users session</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the Fanart.tv configuration file in this example is:
+    C:\Celerium.FanartTV\MyConfig.psd1</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Import-FanartTVModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Import-FanartTVModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Invoke-FanartTVRequest</command:name>
+      <maml:description>
+        <maml:para>Makes an API request to the Fanart.tv API</maml:para>
+      </maml:description>
+      <command:verb>Invoke</command:verb>
+      <command:noun>FanartTVRequest</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Invoke-FanartTVRequest cmdlet invokes an API request to the Fanart.tv API
+
+This is an internal function that is used by all public functions
+
+The Fanart.tv API is read-only, only GET requests are supported.
+Requests that fail
+because of rate limiting or a temporary server error are retried
+
+The project key is sent in the api-key header &amp; the personal key is sent in the
+client-key header, the keys are never added to the url</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Invoke-FanartTVRequest</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Method</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+          <maml:name>ResourceURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>UriFilter</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Headers</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
+          <dev:type>
+            <maml:name>System.Collections.Hashtable</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Headers</maml:name>
+        <maml:description>
+          <maml:para>Hashtable of additional request headers</maml:para>
+          <maml:para>The api-key &amp; client-key headers cannot be overwritten</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>Method</maml:name>
+        <maml:description>
+          <maml:para>Defines the type of API method to use</maml:para>
+          <maml:para>Allowed values:
+'GET'</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <maml:name>ResourceURI</maml:name>
+        <maml:description>
+          <maml:para>Defines the resource uri (url) path to use when creating the API call</maml:para>
+          <maml:para>The path is appended to the base URI defined by Add-FanartTVBaseURI</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>UriFilter</maml:name>
+        <maml:description>
+          <maml:para>Hashtable of query string parameters to append to the resource uri</maml:para>
+          <maml:para>Arrays are sent as comma separated lists, dates are converted to UTC,
+and booleans are sent as lowercase true\false values</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.Collections.Hashtable</command:parameterValue>
+        <dev:type>
+          <maml:name>System.Collections.Hashtable</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-FanartTVRequest -Method GET -ResourceURI '/movies/550'
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Invoke a rest method against the defined resource</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Invoke-FanartTVRequest -ResourceURI '/movies/latest' -UriFilter @{ date = 1771657200 }
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Invoke a rest method against the defined resource using the provided query parameters</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Invoke-FanartTVRequest.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Invoke-FanartTVRequest.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-FanartTVAPIKey</command:name>
+      <maml:description>
+        <maml:para>Removes the Fanart.tv API keys</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>FanartTVAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-FanartTVAPIKey cmdlet removes the Fanart.tv personal &amp; project
+API keys from the global variables</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-FanartTVAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-FanartTVAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the Fanart.tv API key global variables</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-FanartTVBaseURI</command:name>
+      <maml:description>
+        <maml:para>Removes the FanartTV base URI global variable</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>FanartTVBaseURI</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-FanartTVBaseURI cmdlet removes the FanartTV
+base URI from the global variable</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-FanartTVBaseURI</maml:name>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-FanartTVBaseURI
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Removes the FanartTV base URI value from the global variable</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVBaseURI.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVBaseURI.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Remove-FanartTVModuleSettings</command:name>
+      <maml:description>
+        <maml:para>Removes the stored FanartTV configuration folder</maml:para>
+      </maml:description>
+      <command:verb>Remove</command:verb>
+      <command:noun>FanartTVModuleSettings</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Remove-FanartTVModuleSettings cmdlet removes the FanartTV folder and its files
+This cmdlet also has the option to remove sensitive FanartTV variables as well
+
+By default configuration files are stored in the following location and will be removed:
+    $env:USERPROFILE\Celerium.FanartTV</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Remove-FanartTVModuleSettings</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+          <maml:name>FanartTVConfigPath</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>AndVariables</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>WhatIf</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>Confirm</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>AndVariables</maml:name>
+        <maml:description>
+          <maml:para>Define if sensitive FanartTV variables should be removed as well</maml:para>
+          <maml:para>By default the variables are not removed</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+        <maml:name>Confirm</maml:name>
+        <maml:description>
+          <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+        <maml:name>FanartTVConfigPath</maml:name>
+        <maml:description>
+          <maml:para>Define the location of the FanartTV configuration folder</maml:para>
+          <maml:para>By default the configuration folder is located at:
+    $env:USERPROFILE\Celerium.FanartTV</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+        <maml:name>WhatIf</maml:name>
+        <maml:description>
+          <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-FanartTVModuleSettings
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Checks to see if the default configuration folder exists and removes it if it does</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The default location of the FanartTV configuration folder is:
+    $env:USERPROFILE\Celerium.FanartTV</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Remove-FanartTVModuleSettings -FanartTVConfigPath C:\Celerium.FanartTV -AndVariables
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Checks to see if the defined configuration folder exists and removes it if it does
+If sensitive FanartTV variables exist then they are removed as well</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The location of the FanartTV configuration folder in this example is:
+    C:\Celerium.FanartTV</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Remove-FanartTVModuleSettings.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Test-FanartTVAPIKey</command:name>
+      <maml:description>
+        <maml:para>Test the Fanart.tv API keys</maml:para>
+      </maml:description>
+      <command:verb>Test</command:verb>
+      <command:noun>FanartTVAPIKey</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>The Test-FanartTVAPIKey cmdlet tests the base URI &amp; API keys that
+are defined by the Add-FanartTVBaseURI &amp; Add-FanartTVAPIKey cmdlets
+
+Helpful when needing to validate general functionality or when using
+RMM deployment tools
+
+The test makes a single GET request for the images of one movie
+(TMDB ID 550, Fight Club)
+
+A 200 status code means the base URI &amp; API keys are valid.
+A 401 status code means
+the API keys were not accepted</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Test-FanartTVAPIKey</maml:name>
+        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+          <maml:name>BaseURI</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <maml:name>BaseURI</maml:name>
+        <maml:description>
+          <maml:para>Define the base URI for the Fanart.tv API connection
+using Fanart.tv's URI or a custom URI</maml:para>
+          <maml:para>By default the value used is the one defined by the
+Add-FanartTVBaseURI function</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes />
+    <command:returnValues />
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para>N/A</maml:para>
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- EXAMPLE 1 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Test-FanartTVAPIKey
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Tests the base URI &amp; API keys that are defined by the
+Add-FanartTVBaseURI &amp; Add-FanartTVAPIKey cmdlets</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- EXAMPLE 2 ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+Test-FanartTVAPIKey -BaseURI https://myapi.gateway.celerium.org/v3.2
+```</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>Tests the defined base URI &amp; the API keys that were defined by
+the Add-FanartTVAPIKey cmdlet</maml:para>
+          <maml:para>&#x80;</maml:para>
+          <maml:para>The full test uri in this example is:
+    https://myapi.gateway.celerium.org/v3.2/movies/550</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Test-FanartTVAPIKey.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText />
+        <maml:uri>https://celerium.github.io/Celerium.FanartTV/site/Internal/Test-FanartTVAPIKey.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>
