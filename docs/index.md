@@ -190,7 +190,7 @@ The module is built from the files in this repository with the scripts in the [b
 |----------------------------|----------------------------------------------------------------------------------------------|
 |Install-Prerequisites.ps1   |Installs the latest ModuleBuilder, Pester, Microsoft.PowerShell.PlatyPS, & PSScriptAnalyzer   |
 |New-Command.ps1             |Scaffolds a new public or private function with its help & manifest entries                   |
-|Invoke-ModuleBuild.ps1      |Builds the module into `build/Celerium.FanartTV/<version>`                                    |
+|Invoke-ModuleBuild.ps1      |Builds the module into `build/Celerium.FanartTV/<version>` (not committed)                    |
 |Invoke-PesterTests.ps1      |Runs the Pester tests against the source or built module                                      |
 |Invoke-HelpContent.ps1      |Regenerates the GitHub pages documentation in `docs` with Microsoft.PowerShell.PlatyPS        |
 |Publish-CeleriumModule.ps1  |Publishes the built module to the PowerShell Gallery                                          |
