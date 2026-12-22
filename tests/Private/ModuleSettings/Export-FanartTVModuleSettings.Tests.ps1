@@ -319,6 +319,32 @@ Describe "Testing the module settings functions with [ $PesterTestName ]" -Tag @
             Test-Path -Path $ExportPath | Should -BeTrue
         }
 
+        It "Does not remove the folder or call the variable removal functions with -WhatIf & -AndVariables" {
+            $WhatIfPath = Join-Path -Path $TestDrive -ChildPath 'WhatIfSettings'
+            New-Item -Path $WhatIfPath -ItemType Directory -Force > $null
+            Mock Remove-FanartTVAPIKey -ModuleName $ModuleName { }
+            Mock Remove-FanartTVBaseURI -ModuleName $ModuleName { }
+
+            Remove-FanartTVModuleSettings -FanartTVConfigPath $WhatIfPath -AndVariables -WhatIf *> $null
+
+            $WhatIfPath | Should -Exist
+            Should -Invoke Remove-FanartTVAPIKey -ModuleName $ModuleName -Times 0 -Exactly
+            Should -Invoke Remove-FanartTVBaseURI -ModuleName $ModuleName -Times 0 -Exactly
+        }
+
+        It "Removes the folder & calls the variable removal functions with -AndVariables" {
+            $RemovePath = Join-Path -Path $TestDrive -ChildPath 'RemoveSettings'
+            New-Item -Path $RemovePath -ItemType Directory -Force > $null
+            Mock Remove-FanartTVAPIKey -ModuleName $ModuleName { }
+            Mock Remove-FanartTVBaseURI -ModuleName $ModuleName { }
+
+            Remove-FanartTVModuleSettings -FanartTVConfigPath $RemovePath -AndVariables | Out-Null
+
+            $RemovePath | Should -Not -Exist
+            Should -Invoke Remove-FanartTVAPIKey -ModuleName $ModuleName -Times 1 -Exactly
+            Should -Invoke Remove-FanartTVBaseURI -ModuleName $ModuleName -Times 1 -Exactly
+        }
+
         It "Saved configuration should be removed" {
             New-Item -Path $ExportPath -ItemType Directory -Force > $null
             Remove-FanartTVModuleSettings -FanartTVConfigPath $ExportPath | Out-Null

@@ -61,14 +61,20 @@ function Remove-FanartTVModuleSettings {
 
         if(Test-Path $FanartTVConfigPath)  {
 
-            Remove-Item -Path $FanartTVConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($FanartTVConfigPath, 'Remove the Celerium.FanartTV configuration folder')) {
 
-            If ($AndVariables) {
-                Remove-FanartTVAPIKey
-                Remove-FanartTVBaseURI
-            }
+                try {
+                    Remove-Item -Path $FanartTVConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.FanartTV configuration folder could not be removed from [ $FanartTVConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if ($WhatIfPreference -eq $false) {
+                if ($AndVariables) {
+                    Remove-FanartTVAPIKey
+                    Remove-FanartTVBaseURI
+                }
 
                 if (!(Test-Path $FanartTVConfigPath)) {
                     Write-Output "The Celerium.FanartTV configuration folder has been removed successfully from [ $FanartTVConfigPath ]"
