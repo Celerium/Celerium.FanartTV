@@ -22,7 +22,7 @@ Gets the saved FanartTV configuration settings
 
 ```
 Get-FanartTVModuleSettings [[-FanartTVConfigPath] <string>] [[-FanartTVConfigFile] <string>]
- [-OpenConfigFile]
+ [-OpenConfigFile] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Retrieve all available fanart images for a specific TV Show
 ### Index (Default)
 
 ```
-Get-FanartTVShow [-ID] <string>
+Get-FanartTVShow [-ID] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

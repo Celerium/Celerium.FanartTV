@@ -21,7 +21,7 @@ Sets the base URI for the Fanart.tv API connection
 ### Set (Default)
 
 ```
-Add-FanartTVBaseURI [[-BaseURI] <string>] [[-Version] <string>]
+Add-FanartTVBaseURI [[-BaseURI] <string>] [[-Version] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

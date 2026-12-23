@@ -21,7 +21,7 @@ Gets the Fanart.tv API keys
 ### Index (Default)
 
 ```
-Get-FanartTVAPIKey [-AsPlainText]
+Get-FanartTVAPIKey [-AsPlainText] [<CommonParameters>]
 ```
 
 ## ALIASES

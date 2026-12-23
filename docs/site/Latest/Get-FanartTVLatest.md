@@ -21,7 +21,7 @@ Retrieve the latest fanart images for a specific resource type
 ### Index (Default)
 
 ```
-Get-FanartTVLatest [-ResourceType] <string> [[-Date] <datetime>]
+Get-FanartTVLatest [-ResourceType] <string> [[-Date] <datetime>] [<CommonParameters>]
 ```
 
 ## ALIASES

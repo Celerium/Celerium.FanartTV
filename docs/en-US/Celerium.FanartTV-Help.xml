@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<helpItems xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" xmlns:maml="http://schemas.microsoft.com/maml/2004/10" schema="maml" xmlns="http://msh">
+<helpItems xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" schema="maml" xmlns="http://msh">
   <command:command>
     <command:details>
       <command:name>Add-FanartTVAPIKey</command:name>
@@ -28,7 +28,7 @@ When both keys are provided, the personal key determines the access tier
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Add-FanartTVAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="ClientKey" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="ClientKey">
           <maml:name>PersonalKey</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -36,7 +36,7 @@ When both keys are provided, the personal key determines the access tier
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="ApiKey" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="ApiKey">
           <maml:name>ProjectKey</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -47,7 +47,7 @@ When both keys are provided, the personal key determines the access tier
       </command:syntaxItem>
       <command:syntaxItem>
         <maml:name>Add-FanartTVAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>PersonalKeySecureString</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">securestring</command:parameterValue>
@@ -55,7 +55,7 @@ When both keys are provided, the personal key determines the access tier
             <maml:name>System.Security.SecureString</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>ProjectKeySecureString</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">securestring</command:parameterValue>
@@ -66,7 +66,7 @@ When both keys are provided, the personal key determines the access tier
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="ClientKey" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="ClientKey">
         <maml:name>PersonalKey</maml:name>
         <maml:description>
           <maml:para>Defines your personal API key (client key) as plain text</maml:para>
@@ -78,7 +78,7 @@ which will be stored as a SecureString</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>PersonalKeySecureString</maml:name>
         <maml:description>
           <maml:para>Input a SecureString object containing the personal API key</maml:para>
@@ -88,7 +88,7 @@ which will be stored as a SecureString</maml:para>
           <maml:name>System.Security.SecureString</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="true (ByValue)" position="1" aliases="ApiKey" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="1" aliases="ApiKey">
         <maml:name>ProjectKey</maml:name>
         <maml:description>
           <maml:para>Defines your project API key (api key) as plain text</maml:para>
@@ -98,7 +98,7 @@ which will be stored as a SecureString</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>ProjectKeySecureString</maml:name>
         <maml:description>
           <maml:para>Input a SecureString object containing the project API key</maml:para>
@@ -208,7 +208,7 @@ with an API version such as /v3.2, the version is not appended again</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Add-FanartTVBaseURI</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>BaseURI</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -216,7 +216,7 @@ with an API version such as /v3.2, the version is not appended again</maml:para>
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Version</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -227,7 +227,7 @@ with an API version such as /v3.2, the version is not appended again</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>BaseURI</maml:name>
         <maml:description>
           <maml:para>Sets the base URI for the Fanart.tv API connection.
@@ -241,7 +241,7 @@ if using a custom API gateway</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>Version</maml:name>
         <maml:description>
           <maml:para>Sets the API version to use</maml:para>
@@ -345,7 +345,7 @@ Conversion rules:
     <command:syntax>
       <command:syntaxItem>
         <maml:name>ConvertTo-FanartTVQueryString</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>UriFilter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -353,7 +353,7 @@ Conversion rules:
             <maml:name>System.Collections.Hashtable</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>MultiValueParameter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
@@ -364,7 +364,7 @@ Conversion rules:
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>MultiValueParameter</maml:name>
         <maml:description>
           <maml:para>Defines the names of the UriFilter keys that must be sent as repeated
@@ -375,7 +375,7 @@ key\value pairs instead of a comma separated list</maml:para>
           <maml:name>System.String[]</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>UriFilter</maml:name>
         <maml:description>
           <maml:para>Hashtable of query string parameters</maml:para>
@@ -461,7 +461,7 @@ FANARTTV_PROJECT_KEY, &amp; FANARTTV_PERSONAL_KEY environment variables or a sec
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Export-FanartTVModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FanartTVConfPath">
           <maml:name>FanartTVConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -469,7 +469,7 @@ FANARTTV_PROJECT_KEY, &amp; FANARTTV_PERSONAL_KEY environment variables or a sec
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FanartTVConfFile">
           <maml:name>FanartTVConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -480,7 +480,7 @@ FANARTTV_PROJECT_KEY, &amp; FANARTTV_PERSONAL_KEY environment variables or a sec
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FanartTVConfFile">
         <maml:name>FanartTVConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the Fanart.tv configuration file</maml:para>
@@ -492,7 +492,7 @@ FANARTTV_PROJECT_KEY, &amp; FANARTTV_PERSONAL_KEY environment variables or a sec
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FanartTVConfPath">
         <maml:name>FanartTVConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location to store the Fanart.tv configuration file</maml:para>
@@ -571,7 +571,7 @@ By default the keys are returned as a SecureString, a key that is not set is $nu
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FanartTVAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AsPlainText</maml:name>
           <maml:description />
           <dev:type>
@@ -581,7 +581,7 @@ By default the keys are returned as a SecureString, a key that is not set is $nu
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AsPlainText</maml:name>
         <maml:description>
           <maml:para>Decrypt and return the API keys in plain text</maml:para>
@@ -706,7 +706,7 @@ Resource types are Movies, TV Shows, &amp; Music</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FanartTVLatest</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>ResourceType</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -714,7 +714,7 @@ Resource types are Movies, TV Shows, &amp; Music</maml:para>
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>Date</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">datetime</command:parameterValue>
@@ -725,7 +725,7 @@ Resource types are Movies, TV Shows, &amp; Music</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="1" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="1" aliases="none">
         <maml:name>Date</maml:name>
         <maml:description>
           <maml:para>Date to return items updated after</maml:para>
@@ -739,7 +739,7 @@ Resource types are Movies, TV Shows, &amp; Music</maml:para>
           <maml:name>System.DateTime</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>ResourceType</maml:name>
         <maml:description>
           <maml:para>What type of latest resource to retrieve</maml:para>
@@ -839,7 +839,7 @@ By default the configuration file is stored in the following location:
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FanartTVModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FanartTVConfPath">
           <maml:name>FanartTVConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -847,7 +847,7 @@ By default the configuration file is stored in the following location:
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FanartTVConfFile">
           <maml:name>FanartTVConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -855,7 +855,7 @@ By default the configuration file is stored in the following location:
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>OpenConfigFile</maml:name>
           <maml:description />
           <dev:type>
@@ -865,7 +865,7 @@ By default the configuration file is stored in the following location:
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FanartTVConfFile">
         <maml:name>FanartTVConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the FanartTV configuration file</maml:para>
@@ -877,7 +877,7 @@ By default the configuration file is stored in the following location:
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FanartTVConfPath">
         <maml:name>FanartTVConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location to store the FanartTV configuration file</maml:para>
@@ -889,7 +889,7 @@ By default the configuration file is stored in the following location:
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="OpenConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="OpenConfFile">
         <maml:name>OpenConfigFile</maml:name>
         <maml:description>
           <maml:para>Opens the FanartTV configuration file</maml:para>
@@ -966,7 +966,7 @@ fanart images for a specific movie</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FanartTVMovie</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>ID</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -977,7 +977,7 @@ fanart images for a specific movie</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>ID</maml:name>
         <maml:description>
           <maml:para>Movie identifier (TMDB ID or IMDB ID with 'tt' prefix)</maml:para>
@@ -1048,7 +1048,7 @@ music artist and album images</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FanartTVMusic</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>ImageType</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1056,7 +1056,7 @@ music artist and album images</maml:para>
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>ID</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1067,7 +1067,7 @@ music artist and album images</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="1" aliases="none">
         <maml:name>ID</maml:name>
         <maml:description>
           <maml:para>MusicBrainz Artist ID (MBID)
@@ -1083,7 +1083,7 @@ MusicBrainz Label ID</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>ImageType</maml:name>
         <maml:description>
           <maml:para>What type of image to retrieve</maml:para>
@@ -1177,7 +1177,7 @@ fanart images for a specific TV Show</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Get-FanartTVShow</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>ID</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1188,7 +1188,7 @@ fanart images for a specific TV Show</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="true (ByValue)" position="0" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue)" position="0" aliases="none">
         <maml:name>ID</maml:name>
         <maml:description>
           <maml:para>TV Show identifier (TVDB ID)</maml:para>
@@ -1266,7 +1266,7 @@ are also supported and take precedence over the values stored in the configurati
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Import-FanartTVModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FanartTVConfPath">
           <maml:name>FanartTVConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1274,7 +1274,7 @@ are also supported and take precedence over the values stored in the configurati
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FanartTVConfFile">
           <maml:name>FanartTVConfigFile</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1285,7 +1285,7 @@ are also supported and take precedence over the values stored in the configurati
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="1" aliases="FanartTVConfFile" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="FanartTVConfFile">
         <maml:name>FanartTVConfigFile</maml:name>
         <maml:description>
           <maml:para>Define the name of the Fanart.tv configuration file</maml:para>
@@ -1297,7 +1297,7 @@ are also supported and take precedence over the values stored in the configurati
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FanartTVConfPath">
         <maml:name>FanartTVConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location to store the Fanart.tv configuration file</maml:para>
@@ -1386,7 +1386,7 @@ client-key header, the keys are never added to the url</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Invoke-FanartTVRequest</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>Method</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1394,7 +1394,7 @@ client-key header, the keys are never added to the url</maml:para>
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
           <maml:name>ResourceURI</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1402,7 +1402,7 @@ client-key header, the keys are never added to the url</maml:para>
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
           <maml:name>UriFilter</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -1410,7 +1410,7 @@ client-key header, the keys are never added to the url</maml:para>
             <maml:name>System.Collections.Hashtable</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
           <maml:name>Headers</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">hashtable</command:parameterValue>
@@ -1421,7 +1421,7 @@ client-key header, the keys are never added to the url</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="3" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="3" aliases="none">
         <maml:name>Headers</maml:name>
         <maml:description>
           <maml:para>Hashtable of additional request headers</maml:para>
@@ -1432,7 +1432,7 @@ client-key header, the keys are never added to the url</maml:para>
           <maml:name>System.Collections.Hashtable</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>Method</maml:name>
         <maml:description>
           <maml:para>Defines the type of API method to use</maml:para>
@@ -1444,7 +1444,7 @@ client-key header, the keys are never added to the url</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="1" aliases="none" required="true" variableLength="false" globbing="false">
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
         <maml:name>ResourceURI</maml:name>
         <maml:description>
           <maml:para>Defines the resource uri (url) path to use when creating the API call</maml:para>
@@ -1455,7 +1455,7 @@ client-key header, the keys are never added to the url</maml:para>
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="2" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="2" aliases="none">
         <maml:name>UriFilter</maml:name>
         <maml:description>
           <maml:para>Hashtable of query string parameters to append to the resource uri</maml:para>
@@ -1528,14 +1528,14 @@ API keys from the global variables</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Remove-FanartTVAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Confirm</maml:name>
           <maml:description />
           <dev:type>
@@ -1545,7 +1545,7 @@ API keys from the global variables</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
@@ -1554,7 +1554,7 @@ API keys from the global variables</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
@@ -1612,14 +1612,14 @@ base URI from the global variable</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Remove-FanartTVBaseURI</maml:name>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Confirm</maml:name>
           <maml:description />
           <dev:type>
@@ -1629,7 +1629,7 @@ base URI from the global variable</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
@@ -1638,7 +1638,7 @@ base URI from the global variable</maml:para>
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
@@ -1699,7 +1699,7 @@ By default configuration files are stored in the following location and will be 
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Remove-FanartTVModuleSettings</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FanartTVConfPath">
           <maml:name>FanartTVConfigPath</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1707,21 +1707,21 @@ By default configuration files are stored in the following location and will be 
             <maml:name>System.String</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>AndVariables</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>WhatIf</maml:name>
           <maml:description />
           <dev:type>
             <maml:name>System.Management.Automation.SwitchParameter</maml:name>
           </dev:type>
         </command:parameter>
-        <command:parameter pipelineInput="false" position="named" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
           <maml:name>Confirm</maml:name>
           <maml:description />
           <dev:type>
@@ -1731,7 +1731,7 @@ By default configuration files are stored in the following location and will be 
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="Named" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="none">
         <maml:name>AndVariables</maml:name>
         <maml:description>
           <maml:para>Define if sensitive FanartTV variables should be removed as well</maml:para>
@@ -1741,7 +1741,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="cf" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="cf">
         <maml:name>Confirm</maml:name>
         <maml:description>
           <maml:para>Prompts you for confirmation before running the cmdlet.</maml:para>
@@ -1750,7 +1750,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.Management.Automation.SwitchParameter</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="0" aliases="FanartTVConfPath" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="FanartTVConfPath">
         <maml:name>FanartTVConfigPath</maml:name>
         <maml:description>
           <maml:para>Define the location of the FanartTV configuration folder</maml:para>
@@ -1762,7 +1762,7 @@ By default configuration files are stored in the following location and will be 
           <maml:name>System.String</maml:name>
         </dev:type>
       </command:parameter>
-      <command:parameter pipelineInput="false" position="Named" aliases="wi" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="Named" aliases="wi">
         <maml:name>WhatIf</maml:name>
         <maml:description>
           <maml:para>Runs the command in a mode that only reports what would happen without performing the actions.</maml:para>
@@ -1849,7 +1849,7 @@ the API keys were not accepted</maml:para>
     <command:syntax>
       <command:syntaxItem>
         <maml:name>Test-FanartTVAPIKey</maml:name>
-        <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
           <maml:name>BaseURI</maml:name>
           <maml:description />
           <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
@@ -1860,7 +1860,7 @@ the API keys were not accepted</maml:para>
       </command:syntaxItem>
     </command:syntax>
     <command:parameters>
-      <command:parameter pipelineInput="false" position="0" aliases="none" required="false" variableLength="false" globbing="false">
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
         <maml:name>BaseURI</maml:name>
         <maml:description>
           <maml:para>Define the base URI for the Fanart.tv API connection

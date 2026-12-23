@@ -21,7 +21,7 @@ Test the Fanart.tv API keys
 ### Test (Default)
 
 ```
-Test-FanartTVAPIKey [[-BaseURI] <string>]
+Test-FanartTVAPIKey [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

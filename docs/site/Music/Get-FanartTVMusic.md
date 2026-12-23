@@ -21,7 +21,7 @@ Retrieve all available music artist and album images
 ### Index (Default)
 
 ```
-Get-FanartTVMusic [-ImageType] <string> [-ID] <string>
+Get-FanartTVMusic [-ImageType] <string> [-ID] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

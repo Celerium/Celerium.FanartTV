@@ -21,7 +21,7 @@ Removes the Fanart.tv API keys
 ### Destroy (Default)
 
 ```
-Remove-FanartTVAPIKey [-WhatIf] [-Confirm]
+Remove-FanartTVAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

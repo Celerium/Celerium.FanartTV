@@ -22,6 +22,7 @@ Exports the Fanart.tv BaseURI, API, & JSON configuration information to file
 
 ```
 Export-FanartTVModuleSettings [[-FanartTVConfigPath] <string>] [[-FanartTVConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

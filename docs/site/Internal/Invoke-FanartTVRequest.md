@@ -22,7 +22,7 @@ Makes an API request to the Fanart.tv API
 
 ```
 Invoke-FanartTVRequest [[-Method] <string>] [-ResourceURI] <string> [[-UriFilter] <hashtable>]
- [[-Headers] <hashtable>]
+ [[-Headers] <hashtable>] [<CommonParameters>]
 ```
 
 ## ALIASES

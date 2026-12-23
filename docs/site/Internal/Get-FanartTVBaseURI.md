@@ -21,7 +21,7 @@ Shows the FanartTV base URI
 ### Index (Default)
 
 ```
-Get-FanartTVBaseURI
+Get-FanartTVBaseURI [<CommonParameters>]
 ```
 
 ## ALIASES

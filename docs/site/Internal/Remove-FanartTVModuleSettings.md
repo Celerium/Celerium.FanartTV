@@ -22,6 +22,7 @@ Removes the stored FanartTV configuration folder
 
 ```
 Remove-FanartTVModuleSettings [[-FanartTVConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

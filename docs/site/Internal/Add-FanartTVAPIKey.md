@@ -21,14 +21,14 @@ Sets the API keys used to authenticate all API calls
 ### AsPlainText (Default)
 
 ```
-Add-FanartTVAPIKey [[-PersonalKey] <string>] [[-ProjectKey] <string>]
+Add-FanartTVAPIKey [[-PersonalKey] <string>] [[-ProjectKey] <string>] [<CommonParameters>]
 ```
 
 ### AsSecureString
 
 ```
 Add-FanartTVAPIKey [-PersonalKeySecureString <securestring>]
- [-ProjectKeySecureString <securestring>]
+ [-ProjectKeySecureString <securestring>] [<CommonParameters>]
 ```
 
 ## ALIASES

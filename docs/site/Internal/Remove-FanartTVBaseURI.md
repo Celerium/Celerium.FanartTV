@@ -21,7 +21,7 @@ Removes the FanartTV base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-FanartTVBaseURI [-WhatIf] [-Confirm]
+Remove-FanartTVBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

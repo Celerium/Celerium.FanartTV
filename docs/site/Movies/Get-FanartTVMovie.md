@@ -21,7 +21,7 @@ Retrieve all available fanart images for a specific movie
 ### Index (Default)
 
 ```
-Get-FanartTVMovie [-ID] <string>
+Get-FanartTVMovie [-ID] <string> [<CommonParameters>]
 ```
 
 ## ALIASES

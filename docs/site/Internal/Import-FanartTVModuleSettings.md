@@ -22,6 +22,7 @@ Imports the Fanart.tv BaseURI, API, & JSON configuration information to the curr
 
 ```
 Import-FanartTVModuleSettings [[-FanartTVConfigPath] <string>] [[-FanartTVConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
